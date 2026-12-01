@@ -95,7 +95,7 @@ const GettingStartedTab = () => (
             <li><strong>Administer Screening:</strong> Use the Screening tab to administer relevant tools (GAD-7, PHQ-9, PCL-5, PRIME-R-5, etc.).</li>
             <li><strong>Record Narrative:</strong> In Assessment tab, record or type your clinical observations.</li>
             <li><strong>Process with AI:</strong> Click "Process Narrative" to generate the MSE with screening context.</li>
-            <li><strong>Review AI Suggestions:</strong> Check AI diagnostic suggestions based on MSE and screening data.</li>
+            <li><strong>Clinician diagnosis and coding:</strong> Enter the clinician diagnosis and search for codes; the prototype makes no diagnosis.</li>
             <li><strong>Complete Diagnosis:</strong> Select ICD-11/DSM-5 codes, add differential diagnoses, and cultural formulation.</li>
             <li><strong>Generate Treatment Plan:</strong> Review and generate AI-suggested treatment recommendations.</li>
             <li><strong>Crisis Intervention:</strong> Use First Aid module if crisis situations arise.</li>
@@ -211,7 +211,7 @@ const RecordingTab = () => (
 const ScreeningTab = () => (
   <div className="space-y-4">
     <p className="text-sm text-muted-foreground">
-      Administer validated clinical screening instruments. Results auto-populate MSE analysis and diagnostic formulation context.
+      Administer screening instruments for demonstration (not yet evaluated here). Results auto-populate MSE analysis and diagnostic formulation context.
     </p>
     
     <Accordion type="single" collapsible className="w-full">
@@ -227,7 +227,7 @@ const ScreeningTab = () => (
             <li>10-14: Moderate anxiety</li>
             <li>15-21: Severe anxiety</li>
           </ul>
-          <p className="text-muted-foreground mt-2">Informs MSE anxiety and worry descriptions, and suggests anxiety-related diagnoses.</p>
+          <p className="text-muted-foreground mt-2">Informs MSE anxiety and worry descriptions, for clinician review only.</p>
         </AccordionContent>
       </AccordionItem>
       
@@ -330,7 +330,7 @@ const ScreeningTab = () => (
       <AccordionItem value="context">
         <AccordionTrigger>How Screening Informs MSE & Diagnosis</AccordionTrigger>
         <AccordionContent className="text-sm space-y-2">
-          <p>Screening results automatically enhance MSE analysis and diagnostic suggestions:</p>
+          <p>Screening scores provide context for draft notes, not a system diagnosis:</p>
           <ul className="list-disc list-inside space-y-1">
             <li><strong>PHQ-9:</strong> Informs mood, affect, suicidality sections, and depressive disorder diagnoses</li>
             <li><strong>GAD-7:</strong> Informs anxiety features, worry patterns, and anxiety disorder diagnoses</li>
@@ -377,7 +377,7 @@ const MSETab = () => (
       <AccordionItem value="cultural">
         <AccordionTrigger>Cultural Idiom Recognition</AccordionTrigger>
         <AccordionContent className="text-sm space-y-2">
-          <p>The AI recognises CALD cultural idioms of distress (Dari, Arabic, Urdu, Dinka, Swahili, Vietnamese …):</p>
+          <p>Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.</p>
           <ul className="list-disc list-inside space-y-1">
             <li><strong>Jigar khoon (Dari/Farsi):</strong> "Bleeding liver" — deep grief, often complicated bereavement</li>
             <li><strong>Asabi (Arabic):</strong> Nerves / somatic anxiety</li>
@@ -394,7 +394,7 @@ const MSETab = () => (
       <AccordionItem value="treatment">
         <AccordionTrigger>Treatment Recommendations</AccordionTrigger>
         <AccordionContent className="text-sm space-y-2">
-          <p>AI-generated treatment plans include:</p>
+          <p>AI-generated Draft care-plan notes for clinician editing include:</p>
           <ul className="list-disc list-inside space-y-1">
             <li><strong>Primary interventions:</strong> Core treatment approach</li>
             <li><strong>Psychosocial interventions:</strong> Therapy, support groups</li>
@@ -405,7 +405,7 @@ const MSETab = () => (
             <li><strong>Patient education:</strong> Key information for patient</li>
           </ul>
           <p className="text-amber-600 mt-2">
-            <strong>Remember:</strong> "AI suggests, doctor decides" - always review and approve.
+            <strong>Remember:</strong> "The AI drafts; the clinician reviews, edits and signs. Nothing enters the record without sign-off." - always review and approve.
           </p>
         </AccordionContent>
       </AccordionItem>
@@ -432,7 +432,7 @@ const MSETab = () => (
 const DiagnosisTab = () => (
   <div className="space-y-4">
     <p className="text-sm text-muted-foreground">
-      Complete diagnostic formulation with ICD-11/DSM-5 coding, AI suggestions, and cultural considerations.
+      Clinician diagnosis and coding: the clinician enters the diagnosis and selects codes. The prototype makes no diagnosis.
     </p>
     
     <Accordion type="single" collapsible className="w-full">
@@ -484,18 +484,10 @@ const DiagnosisTab = () => (
       </AccordionItem>
       
       <AccordionItem value="ai-suggestions">
-        <AccordionTrigger>Using AI Diagnostic Suggestions</AccordionTrigger>
+        <AccordionTrigger>Clinician diagnosis and coding</AccordionTrigger>
         <AccordionContent className="text-sm space-y-2">
-          <p>AI analyzes MSE and screening data to suggest possible diagnoses:</p>
-          <ul className="list-disc list-inside space-y-1">
-            <li><strong>Evidence-based:</strong> Suggestions reference specific clinical findings</li>
-            <li><strong>Confidence levels:</strong> Each suggestion includes a confidence indicator</li>
-            <li><strong>Accept or reject:</strong> One-click to add suggestions to your formulation</li>
-            <li><strong>Supporting evidence:</strong> View the clinical data supporting each suggestion</li>
-          </ul>
-          <p className="text-amber-600 mt-2">
-            <strong>Remember:</strong> AI suggestions are advisory only. Clinical judgment always takes precedence.
-          </p>
+          <p>The clinician enters the diagnosis and uses the ICD-10-AM code search. No diagnosis is generated by the prototype.</p>
+          <p>Demonstration reference codes are not an official edition-verified coding catalogue.</p>
         </AccordionContent>
       </AccordionItem>
       
@@ -548,7 +540,7 @@ const FirstAidTab = () => (
         <AccordionContent className="text-sm space-y-2">
           <p>The First Aid module provides structured support for crisis situations:</p>
           <ul className="list-disc list-inside space-y-1">
-            <li><strong>Crisis protocols:</strong> Evidence-based intervention steps</li>
+            <li><strong>Risk-flag prompts (rules-based, for clinician follow-up):</strong> Evidence-based intervention steps</li>
             <li><strong>Emergency checklists:</strong> Ensure no critical steps are missed</li>
             <li><strong>Referral forms:</strong> Streamlined documentation for escalation</li>
             <li><strong>Crisis logging:</strong> Automatic documentation of interventions</li>
@@ -716,7 +708,7 @@ const PatientsTab = () => (
             <li><strong>Assessment History:</strong> All past MSE assessments</li>
             <li><strong>Screening Trends:</strong> Score changes over time with visual charts</li>
             <li><strong>Diagnostic History:</strong> All diagnostic formulations with ICD/DSM codes</li>
-            <li><strong>Treatment Plans:</strong> Historical recommendations</li>
+            <li><strong>Draft care-plan notes for clinician editing:</strong> Historical recommendations</li>
             <li><strong>Crisis Interventions:</strong> Logged crisis episodes and outcomes</li>
             <li><strong>Appointment Log:</strong> Past and scheduled visits</li>
           </ul>
@@ -751,7 +743,7 @@ const PatientsTab = () => (
             <li><strong>Screening results:</strong> All administered tools with scores and interpretations</li>
             <li><strong>MSE findings:</strong> Latest mental status examination</li>
             <li><strong>Diagnostic formulations:</strong> Primary and differential diagnoses</li>
-            <li><strong>Treatment plans:</strong> Current recommendations</li>
+            <li><strong>Draft care-plan notes for clinician editing:</strong> Current recommendations</li>
             <li><strong>Crisis interventions:</strong> Logged crisis episodes</li>
           </ul>
           <p className="text-muted-foreground mt-2">
@@ -825,9 +817,9 @@ const FAQTab = () => (
       </AccordionItem>
       
       <AccordionItem value="validation">
-        <AccordionTrigger>Is this clinically validated?</AccordionTrigger>
+        <AccordionTrigger>Has this prototype been evaluated?</AccordionTrigger>
         <AccordionContent className="text-sm">
-          <p>Aperta Health is currently in development with clinical validation planned. The screening tools used (GAD-7, PHQ-9, PCL-5, MMSE, PSQ, PRIME-R-5) are internationally validated instruments. AI-generated content should be reviewed by qualified clinicians.</p>
+          <p>It has not been evaluated with clinicians or clients. Demonstration only, synthetic data only. Its confidence figures are uncalibrated and are not a measure of accuracy.</p>
         </AccordionContent>
       </AccordionItem>
       

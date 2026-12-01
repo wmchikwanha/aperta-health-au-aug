@@ -365,7 +365,7 @@ const Index = () => {
                   Aperta Health
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                  Documentation-support research prototype · Refugee &amp; CALD mental health · Synthetic data only
+                  Aperta Health is a research prototype that structures and translates a client's narrative for clinician review. It makes no diagnosis. Demonstration only, synthetic data only.
                 </p>
               </div>
               <span className="hidden md:inline-flex items-center gap-1.5 ml-2 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-medium border border-primary/20">
@@ -964,17 +964,17 @@ const Index = () => {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-muted-foreground">
             <div>
-              <strong className="text-foreground">Better:</strong> Understands cultural idioms across Australian refugee &amp; CALD languages (English, Arabic, Farsi, Dari, Pashto, Hazaragi, Urdu, Tigrinya, Amharic, Swahili, Kirundi, Kinyarwanda, Burmese, Dinka, Nuer, Vietnamese, Tamil, Rohingya)
+              Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.
             </div>
             <div>
-              <strong className="text-foreground">Faster:</strong> Converts raw narratives into structured MSE format instantly
+              Draft narrative notes for clinician review, editing and sign-off.
             </div>
             <div>
-              <strong className="text-foreground">Safer:</strong> Automatic risk detection with RED ALERT protocol for immediate clinical review
+              Risk-flag prompts (rules-based, for clinician follow-up); not decisions.
             </div>
           </div>
           <p className="mt-4 text-xs text-muted-foreground italic">
-            Note: This tool assists clinicians but does not diagnose. All outputs require validation by a qualified psychiatrist.
+            The AI drafts; the clinician reviews, edits and signs. Nothing enters the record without sign-off.
           </p>
         </div>
 

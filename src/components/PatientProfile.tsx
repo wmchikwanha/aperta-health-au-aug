@@ -1,3 +1,4 @@
+import { mayDisplayDiagnosis } from '@/lib/diagnosis/clinicianEntry';
 import { ScoreTrajectory } from "@/components/patient/ScoreTrajectory";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -271,7 +272,7 @@ export const PatientProfile = ({ patientId, onBack }: PatientProfileProps) => {
   const fetchDiagnosticFormulations = async () => {
     const { data, error } = await supabase
       .from('diagnostic_formulations')
-      .select('id, primary_diagnosis_code, primary_diagnosis_name, diagnostic_framework, diagnosis_confidence, diagnostic_reasoning, status, formulated_at, created_at, differential_diagnoses, cultural_formulation')
+      .select('id, primary_diagnosis_code, primary_diagnosis_name, diagnostic_framework, diagnosis_confidence, diagnostic_reasoning, status, formulated_at, created_at, differential_diagnoses, cultural_formulation, ai_generated, approved_by')
       .eq('patient_id', patientId)
       .order('created_at', { ascending: false });
 
@@ -279,7 +280,7 @@ export const PatientProfile = ({ patientId, onBack }: PatientProfileProps) => {
       console.error('Error fetching diagnostic formulations:', error);
       return;
     }
-    setDiagnosticFormulations(data || []);
+    setDiagnosticFormulations((data || []).filter(mayDisplayDiagnosis));
   };
 
   const fetchCrisisInterventions = async () => {

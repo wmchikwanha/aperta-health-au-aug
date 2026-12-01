@@ -3,6 +3,8 @@ import { FileText, Save, Send, CheckCircle, Loader2, AlertTriangle, BookOpen } f
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/ui/input';
+import { mayDisplayDiagnosis } from '@/lib/diagnosis/clinicianEntry';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -82,6 +84,8 @@ export function DiagnosticFormulation({
     const loadExisting = async () => {
       if (!patientId || !user) return;
       
+      setFormulation({ primaryDiagnosis: null, primaryConfidence: 'provisional', differentialDiagnoses: [], diagnosticReasoning: '', culturalFormulation: '', supportingEvidence: {}, status: 'draft', framework: 'ICD-10' });
+      setExistingFormulation(null); setSavedTrace(null); setAiSuggestion(null);
       setIsLoading(true);
       try {
         const { data, error } = await supabase
@@ -96,7 +100,7 @@ export function DiagnosticFormulation({
 
         if (error) throw error;
         
-        if (data) {
+        if (data && mayDisplayDiagnosis(data)) {
           const loadedFormulation: FormulationData = {
             id: data.id,
             primaryDiagnosis: {
@@ -135,7 +139,7 @@ export function DiagnosticFormulation({
   };
 
   const handleSave = async (newStatus?: string) => {
-    if (!formulation.primaryDiagnosis || !user) {
+    if (!formulation.primaryDiagnosis?.code || !formulation.primaryDiagnosis?.name.trim() || !user) {
       toast({
         title: 'Validation Error',
         description: 'Please select a primary diagnosis before saving.',
@@ -153,6 +157,7 @@ export function DiagnosticFormulation({
         primary_diagnosis_code: formulation.primaryDiagnosis.code,
         primary_diagnosis_name: formulation.primaryDiagnosis.name,
         diagnostic_framework: formulation.framework,
+        ai_generated: false,
         diagnosis_confidence: formulation.primaryConfidence,
         differential_diagnoses: JSON.parse(JSON.stringify(formulation.differentialDiagnoses)),
         diagnostic_reasoning: formulation.diagnosticReasoning,
@@ -291,7 +296,7 @@ export function DiagnosticFormulation({
             <div>
               <CardTitle className="flex items-center gap-2">
                 <BookOpen className="h-5 w-5" />
-                Diagnostic Formulation
+                Clinician diagnosis and coding
               </CardTitle>
               <CardDescription>
                 Patient: {patientName}
@@ -309,7 +314,7 @@ export function DiagnosticFormulation({
                 }))}
               >
                 <TabsList className="h-8">
-                  <TabsTrigger value="ICD-10" className="text-xs px-3">ICD-10</TabsTrigger>
+                  <TabsTrigger value="ICD-10" className="text-xs px-3">ICD-10-AM</TabsTrigger>
                   <TabsTrigger value="ICD-11" className="text-xs px-3">ICD-11</TabsTrigger>
                   <TabsTrigger value="DSM-5" className="text-xs px-3">DSM-5-TR</TabsTrigger>
                 </TabsList>
@@ -325,16 +330,20 @@ export function DiagnosticFormulation({
           {/* Primary Diagnosis */}
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Primary Diagnosis</CardTitle>
+              <CardTitle className="text-base">Clinician-entered diagnosis</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label>Diagnosis Code</Label>
+                <Label htmlFor="clinician-diagnosis">Diagnosis entered by clinician</Label>
+                <Input id="clinician-diagnosis" value={formulation.primaryDiagnosis?.name ?? ''}
+                  onChange={(e) => setFormulation(prev => ({ ...prev, primaryDiagnosis: { code: prev.primaryDiagnosis?.code ?? '', name: e.target.value, category: prev.primaryDiagnosis?.category ?? '', framework: prev.framework } }))}
+                  placeholder="Enter your diagnosis" />
+                <Label>ICD-10-AM code search (demonstration reference)</Label>
                 <DiagnosisCodeSelector
                   framework={formulation.framework}
                   selectedCode={formulation.primaryDiagnosis || undefined}
                   onSelect={(code) => setFormulation(prev => ({ ...prev, primaryDiagnosis: code }))}
-                  placeholder="Search and select primary diagnosis..."
+                  placeholder="Search by code or clinician-entered term..."
                 />
               </div>
 
@@ -479,7 +488,7 @@ export function DiagnosticFormulation({
             <Button
               variant="outline"
               onClick={() => handleSave()}
-              disabled={isSaving || !formulation.primaryDiagnosis}
+              disabled={isSaving || !formulation.primaryDiagnosis?.code || !formulation.primaryDiagnosis?.name.trim()}
             >
               {isSaving ? (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -490,7 +499,7 @@ export function DiagnosticFormulation({
             </Button>
             <Button
               onClick={handleApprove}
-              disabled={isSaving || !formulation.primaryDiagnosis}
+              disabled={isSaving || !formulation.primaryDiagnosis?.code || !formulation.primaryDiagnosis?.name.trim()}
             >
               {isSaving ? (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -502,51 +511,16 @@ export function DiagnosticFormulation({
           </div>
         </div>
 
-        {/* AI Suggestions Sidebar */}
         <div className="2xl:col-span-2">
-          <AIDiagnosticSuggestions
-            framework={formulation.framework}
-            screeningData={screeningData}
-            mseFindings={mseFindings}
-            onSelectPrimary={handleSelectPrimaryFromAI}
-            onAddDifferential={handleAddDifferentialFromAI}
-            onSuggestionsGenerated={(r) => { setAiSuggestion(r); setAiShownAt(Date.now()); }}
-          />
-          {!aiSuggestion && savedTrace && (
-            <div className="mt-4 space-y-2">
-              <p className="text-sm font-medium">Saved AI reasoning for this formulation</p>
-              <UncertaintyBanners trace={savedTrace} />
-              <ReasoningTrace trace={savedTrace} />
-            </div>
-          )}
+          <Card><CardHeader><CardTitle className="text-base">Clinician diagnosis and coding</CardTitle></CardHeader>
+            <CardContent className="text-sm text-muted-foreground space-y-3">
+              <p>No diagnosis is generated by this prototype. The clinician enters the diagnosis and selects the code.</p>
+              <p>ICD-10-AM reference codes are demonstration candidates, not an official edition-verified coding catalogue.</p>
+            </CardContent>
+          </Card>
         </div>
       </div>
-      <Dialog open={reviewOpen} onOpenChange={setReviewOpen}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Why does your diagnosis differ from the AI suggestion?</DialogTitle>
-            <DialogDescription>Your reason is stored with the review so the team can measure where the AI and clinicians disagree.</DialogDescription>
-          </DialogHeader>
-          <div className="grid md:grid-cols-2 gap-3 text-sm">
-            <div className="rounded-md border border-border p-3 bg-muted/40">
-              <p className="text-xs font-medium text-muted-foreground mb-1">AI suggested</p>
-              <p className="font-mono line-through decoration-destructive">{aiSuggestion?.primaryDiagnosis?.code}</p>
-              <p>{aiSuggestion?.primaryDiagnosis?.name}</p>
-            </div>
-            <div className="rounded-md border border-primary/40 p-3 bg-primary/5">
-              <p className="text-xs font-medium text-muted-foreground mb-1">Your final diagnosis</p>
-              <p className="font-mono font-semibold">{formulation.primaryDiagnosis?.code}</p>
-              <p>{formulation.primaryDiagnosis?.name}</p>
-            </div>
-          </div>
-          <Label htmlFor="override-reason">Reason (required)</Label>
-          <Textarea id="override-reason" rows={3} value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} placeholder="e.g. Symptoms better explained by culturally normative grief; trauma history not captured by the narrative" />
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setReviewOpen(false)}>Cancel</Button>
-            <Button disabled={overrideReason.trim().length < 3 || isSaving} onClick={() => handleSave('approved')}>Save reason and approve</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+
     </div>
   );
 }

@@ -77,7 +77,7 @@ export function IdiomSubmissionDialog({ prefillIdiom, prefillLanguage }: IdiomSu
 
       toast({
         title: "Idiom submitted",
-        description: "Thank you. This will be reviewed by the psychiatrist panel before being added to the library.",
+        description: "Thank you. This provisional submission is pending review; no expert-panel review is claimed.",
       });
 
       reset();
@@ -107,7 +107,7 @@ export function IdiomSubmissionDialog({ prefillIdiom, prefillLanguage }: IdiomSu
         <DialogHeader>
           <DialogTitle>Submit a Cultural Idiom</DialogTitle>
           <DialogDescription>
-            Encountered an expression of distress not in the library? Submit it for psychiatrist panel review.
+            Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.
             All content must be <strong>anonymised</strong> — do not include patient names, dates, or locations.
           </DialogDescription>
         </DialogHeader>
@@ -182,9 +182,7 @@ export function IdiomSubmissionDialog({ prefillIdiom, prefillLanguage }: IdiomSu
           </div>
 
           <p className="text-xs text-muted-foreground border-t pt-3">
-            Submissions go to the expert panel with <strong>pending_review</strong> status. After panel sign-off,
-            approved idioms are added to the clinical library. You will not be notified automatically —
-            check the idiom library for updates. This pipeline will become automated in a future release.
+            Submissions remain provisional pending review. No expert-panel review has taken place.
           </p>
         </div>
 

@@ -1,3 +1,5 @@
+import { PROTOTYPE_DESCRIPTION } from '@/lib/researchPositioning';
+import { PrototypeLimitations } from '@/components/PrototypeLimitations';
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -40,7 +42,7 @@ const DEMO_ROLES: DemoRole[] = [
     name: "Dr Demo Psychiatrist",
     title: "Psychiatrist / Clinical Psychologist",
     subtitle: "Full clinical workspace",
-    bullets: ["Narrative → MSE", "Diagnostics (ICD-10 / DSM-5-TR)", "Treatment plans & MBS items"],
+    bullets: ["Narrative → MSE", "Clinician diagnosis and coding", "Draft care-plan notes for clinician editing"],
     home: "/",
     icon: Stethoscope,
   },
@@ -50,8 +52,8 @@ const DEMO_ROLES: DemoRole[] = [
     email: "demo.nurse@aperta.health",
     name: "Demo Refugee Health Nurse",
     title: "Refugee Health Nurse",
-    subtitle: "Screening & triage",
-    bullets: ["RHS-15, HTQ-IV, WHODAS 2.0", "Crisis protocols", "View-only diagnostics"],
+    subtitle: "Screening & documentation",
+    bullets: ["RHS-15, HTQ-IV, WHODAS 2.0", "Risk-flag prompts (rules-based, for clinician follow-up)", "Clinician diagnosis and coding (view only)"],
     home: "/",
     icon: HeartPulse,
   },
@@ -62,7 +64,7 @@ const DEMO_ROLES: DemoRole[] = [
     name: "Demo Bicultural Worker",
     title: "Bicultural Worker",
     subtitle: "Community first contact",
-    bullets: ["In-language sessions", "Auto English translation", "Upward referral to clinician"],
+    bullets: ["In-language sessions", "AI draft translation, with the speaker's original words kept alongside for review", "Upward referral to clinician"],
     home: "/chw",
     icon: Users,
   },
@@ -147,8 +149,7 @@ const DemoEntry = () => {
               Aperta Health
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Culturally responsive mental health documentation support for refugee and CALD communities (research prototype).
-              Choose a role below to step straight into that workspace.
+              {PROTOTYPE_DESCRIPTION}
             </p>
             <p className="text-[11px] text-muted-foreground italic max-w-xl mx-auto">
               We acknowledge the Traditional Owners of the lands on which this tool is used and pay
@@ -219,7 +220,7 @@ const DemoEntry = () => {
               <Building2 className="h-5 w-5 text-primary shrink-0" />
               <span className="text-sm">
                 <span className="block font-medium">Facility portal</span>
-                <span className="text-muted-foreground text-xs">Pilot onboarding & referrals</span>
+                <span className="text-muted-foreground text-xs">Facility portal (demonstration)</span>
               </span>
             </Link>
             <Link
@@ -234,8 +235,9 @@ const DemoEntry = () => {
             </Link>
           </div>
 
+          <div className="mt-10"><PrototypeLimitations /></div>
           <p className="mt-10 text-center text-xs text-muted-foreground">
-            Demonstration environment — use non-identifiable test data only.{" "}
+            Demonstration only — synthetic data only.{" "}
             <Link to="/auth/signin" className="text-primary hover:underline">
               Staff sign in
             </Link>

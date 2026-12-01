@@ -1,7 +1,7 @@
 import type jsPDF from "jspdf";
 import { provenanceFooter, type AIProvenance, type ClinicianApproval } from "@/lib/aiProvenance";
 
-export const PILOT_WATERMARK = "PILOT — SYNTHETIC DATA — NOT A CLINICAL RECORD";
+export const PILOT_WATERMARK = "RESEARCH PROTOTYPE · SYNTHETIC DATA ONLY · NOT FOR CLINICAL USE · MAKES NO DIAGNOSIS";
 
 /**
  * Stamps the pilot watermark into the header and footer of every page of a jsPDF document.

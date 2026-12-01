@@ -86,7 +86,7 @@ export const HTQ4Form = ({ patientId, onComplete }: Props) => {
       <CardHeader>
         <CardTitle>HTQ-IV: Harvard Trauma Questionnaire (Part IV)</CardTitle>
         <CardDescription>
-          Trauma symptom screener validated across refugee populations. Rate how much each symptom has bothered you in the past week.
+          Trauma symptom screener for demonstration; not yet evaluated in this prototype. Rate how much each symptom has bothered you in the past week.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

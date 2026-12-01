@@ -27,7 +27,7 @@ export const OfflineBanner = () => {
       <div className="flex items-center gap-2 mx-auto">
         <WifiOff className="h-4 w-4" />
         <span className="font-medium">You are offline.</span>
-        <span className="hidden sm:inline">Screening forms, crisis protocols, and checklists remain available. Data will sync when you reconnect.</span>
+        <span className="hidden sm:inline">Screening forms, risk-flag prompts (rules-based, for clinician follow-up), and checklists remain available. Data will sync when you reconnect.</span>
       </div>
       <button onClick={() => setDismissed(true)} className="shrink-0 p-1 rounded hover:bg-destructive-foreground/20 transition-colors">
         <X className="h-4 w-4" />

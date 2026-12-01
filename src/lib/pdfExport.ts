@@ -298,7 +298,7 @@ export const exportAssessmentToPDF = (assessment: AssessmentData) => {
       { align: "center" }
     );
     doc.text(
-      "CONFIDENTIAL - For Clinical Use Only",
+      "DEMONSTRATION ONLY - SYNTHETIC DATA ONLY",
       pageWidth / 2,
       doc.internal.pageSize.getHeight() - 5,
       { align: "center" }

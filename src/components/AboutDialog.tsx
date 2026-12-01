@@ -1,3 +1,5 @@
+import { PROTOTYPE_DESCRIPTION, IDIOM_NOTICE, REVIEW_NOTICE } from '@/lib/researchPositioning';
+import { PrototypeLimitations } from '@/components/PrototypeLimitations';
 import { Info } from "lucide-react";
 import {
   Dialog,
@@ -26,19 +28,14 @@ export const AboutDialog = () => {
           </DialogTitle>
           <DialogDescription className="text-left space-y-4 pt-4">
             <p className="text-foreground font-medium">
-              Documentation-support research prototype for refugee and CALD mental health care in Australia
+              {PROTOTYPE_DESCRIPTION}
             </p>
 
             <div className="space-y-4 text-sm">
               <div>
                 <p className="font-semibold text-foreground mb-1">What it does</p>
                 <p>
-                  Aperta Health transforms unstructured clinical narratives into structured,
-                  culturally informed mental health assessments — purpose-built for Australian
-                  refugee health, asylum seeker clinics, PHN-funded services, and GP gateways to
-                  Medicare Better Access. A graduated workforce model spans Bicultural Workers,
-                  Refugee Health Nurses, GPs, and Psychiatrists / Clinical Psychologists, with
-                  role-based access control safeguarding clinical responsibility at every step.
+                  {PROTOTYPE_DESCRIPTION}
                 </p>
               </div>
 
@@ -51,7 +48,7 @@ export const AboutDialog = () => {
                       <li>Voice-to-text narrative capture</li>
                       <li>Bicultural Interpreter Mode</li>
                       <li>AI-assisted MSE generation</li>
-                      <li>ATS 1–5 triage &amp; risk alerts</li>
+                      <li>Risk-flag prompts (rules-based, for clinician follow-up)</li>
                     </ul>
                   </div>
                   <div className="space-y-1.5">
@@ -67,7 +64,7 @@ export const AboutDialog = () => {
                   <div className="space-y-1.5">
                     <p className="font-medium text-foreground text-xs uppercase tracking-wide">Diagnosis &amp; care plan</p>
                     <ul className="list-disc list-inside space-y-0.5 ml-1 text-muted-foreground">
-                      <li>ICD-10 / ICD-11 / DSM-5 codes</li>
+                      <li>ICD-10 / ICD-11 / DSM-5-TR codes</li>
                       <li>Cultural formulation prompts</li>
                       <li>Suggested MBS items (2710 etc.)</li>
                       <li>Australian APS Guidelines / MBS Better Access aligned</li>
@@ -96,7 +93,7 @@ export const AboutDialog = () => {
                       <li>Swahili, Kirundi, Kinyarwanda</li>
                       <li>Mandarin, Vietnamese, Burmese</li>
                       <li>Dinka, Nuer (interpreter mode)</li>
-                      <li>CALD idioms of distress</li>
+                      <li>{IDIOM_NOTICE}</li>
                     </ul>
                   </div>
                 </div>
@@ -105,7 +102,7 @@ export const AboutDialog = () => {
               <div>
                 <p className="font-semibold text-foreground mb-1">Clinical governance</p>
                 <p className="text-muted-foreground">
-                  All AI-generated content follows the principle "AI suggests, clinician decides."
+                  {REVIEW_NOTICE}
                   Clinicians retain editorial control with full audit trails. FHIR R4 data
                   architecture supports interoperability. Demonstration data are synthetic. No medication dosages
                   are prescribed.
@@ -115,12 +112,13 @@ export const AboutDialog = () => {
               <div>
                 <p className="font-semibold text-foreground mb-1">Standards referenced</p>
                 <div className="flex flex-wrap gap-1.5 mt-1">
-                  {["FHIR R4 (AU Base)", "ICD-10", "ICD-11", "DSM-5", "MBS Better Access", "LOINC"].map(tag => (
+                  {["FHIR R4 (AU Base)", "ICD-10", "ICD-11", "DSM-5-TR", "MBS Better Access", "LOINC"].map(tag => (
                     <Badge key={tag} variant="outline" className="text-xs font-normal">{tag}</Badge>
                   ))}
                 </div>
               </div>
 
+              <PrototypeLimitations />
               <div className="pt-2 border-t">
                 <p className="text-xs text-muted-foreground italic">
                   <strong>Important:</strong> Aperta Health is a research prototype. It has not been clinically evaluated, is not included in the ARTG, and is not supplied for clinical use; its regulatory status has not been formally assessed.

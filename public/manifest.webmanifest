@@ -1,7 +1,7 @@
 {
-  "name": "Aperta Health — Mental Health Decision Support",
+  "name": "Aperta Health — Research Prototype",
   "short_name": "Aperta Health",
-  "description": "Australian clinical decision support for refugee and CALD mental health. Hosted in Australia, Privacy Act 1988 compliant.",
+  "description": "Aperta Health is a research prototype that structures and translates a client's narrative for clinician review. It makes no diagnosis. Demonstration only, synthetic data only.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

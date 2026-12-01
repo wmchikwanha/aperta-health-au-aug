@@ -75,7 +75,7 @@ serve(async (req) => {
     const systemPrompt = `${config.systemPrompt}
 
 RUNTIME: Produce an evidence-based treatment-plan draft aligned with RANZCP / APS / Phoenix Australia / RACGP Refugee Health, MBS Better Access, and the locked deterministic mhGAP module supplied below.
-Do not change or infer calculated scores or the mhGAP module. Never prescribe, repeat, or suggest medication dosages. Medication classes only. Always frame outputs as AI-generated decision support requiring clinician review.
+Do not change or infer calculated scores or the mhGAP module. Never prescribe, repeat, or suggest medication dosages. Medication classes only. Always frame outputs as AI-generated documentation support requiring clinician review.
 
 Return ONLY a valid JSON object with this exact shape:
 {

@@ -30,7 +30,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: "screening",
     title: "Standardized Screening Tools",
-    description: "Access 5 validated instruments: GAD-7 (anxiety), PHQ-9 (depression), PCL-5 (PTSD), MMSE (cognitive), and PSQ (psychosis). Scores auto-populate MSE analysis.",
+    description: "Explore screening instruments (not yet evaluated in this prototype): GAD-7 (anxiety), PHQ-9 (depression), PCL-5 (PTSD), MMSE (cognitive), and PSQ (psychosis). Scores auto-populate MSE analysis.",
     icon: <ClipboardList className="h-8 w-8 text-primary" />,
     position: "center"
   },

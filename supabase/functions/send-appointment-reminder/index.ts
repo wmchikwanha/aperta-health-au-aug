@@ -35,7 +35,7 @@ serve(async (req) => {
         resource_type: 'appointment',
         resource_id: appointmentId ?? null,
         patient_id: patientId ?? null,
-        description: 'SMS appointment reminder suppressed because pilot mode is enabled.',
+        description: 'SMS appointment reminder suppressed because demonstration mode is enabled.',
         metadata: { scheduled_at: scheduledAt ?? null, pilot_version: pilot.pilot_version ?? null },
         source: 'send-appointment-reminder',
       });

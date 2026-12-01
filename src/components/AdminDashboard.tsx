@@ -337,12 +337,12 @@ export const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* Pilot demo data */}
+      {/* Demonstration data */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Pilot demo data</CardTitle>
+          <CardTitle className="text-base">Demonstration data</CardTitle>
           <CardDescription>
-            This deployment runs in pilot mode. All records are synthetic. Resetting clears every demo
+            This deployment runs in demonstration mode. All records are synthetic. Resetting clears every demo
             client and reseeds 15 multilingual demo cases.
           </CardDescription>
         </CardHeader>

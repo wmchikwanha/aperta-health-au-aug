@@ -101,7 +101,7 @@ const FacilityOnboarding = () => {
       action: "execute",
       resource_type: "Session",
       resource_id: facility.id,
-      description: "Facility pilot onboarding sign-off submitted",
+      description: "Facility demonstration onboarding sign-off submitted",
       source: "facility_onboarding",
       metadata: {
         facility_id: facility.id,
@@ -144,7 +144,7 @@ const FacilityOnboarding = () => {
             </Button>
             <div>
               <h1 className="text-xl font-semibold flex items-center gap-2">
-                <Rocket className="h-5 w-5 text-primary" /> Pilot Onboarding
+                <Rocket className="h-5 w-5 text-primary" /> Demonstration Onboarding
               </h1>
               <p className="text-xs text-muted-foreground">{facility.facility_name} · {facility.region}</p>
             </div>

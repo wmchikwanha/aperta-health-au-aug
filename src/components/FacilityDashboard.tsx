@@ -244,12 +244,12 @@ export function FacilityDashboard({ facilityId, facilityData }: FacilityDashboar
         </Button>
       </div>
 
-      {/* Pilot onboarding entry */}
+      {/* Demonstration onboarding entry */}
       <Card className="border-primary/30 bg-primary/5">
         <CardContent className="py-4 flex items-center justify-between gap-4 flex-wrap">
           <div>
             <div className="font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Pilot onboarding
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Demonstration onboarding
             </div>
             <p className="text-xs text-muted-foreground">
               Provision clinician seats, configure referral channels, run test cases, and submit for go-live sign-off.

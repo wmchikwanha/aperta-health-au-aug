@@ -65,7 +65,7 @@ export const exportTreatmentPlanToPDF = (data: ExportData): void => {
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(18);
     doc.setFont('helvetica', 'bold');
-    doc.text('TREATMENT PLAN', margin, 18);
+    doc.text('DRAFT CARE-PLAN NOTES FOR CLINICIAN EDITING', margin, 18);
     
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');

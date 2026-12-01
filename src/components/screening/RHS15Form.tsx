@@ -93,7 +93,7 @@ export const RHS15Form = ({ patientId, onComplete }: Props) => {
       <CardHeader>
         <CardTitle>RHS-15: Refugee Health Screener</CardTitle>
         <CardDescription>
-          Emotional distress screener validated in refugee populations. In the past month, how much have you been distressed by:
+          Emotional distress screener for demonstration; not yet evaluated in this prototype. In the past month, how much have you been distressed by:
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

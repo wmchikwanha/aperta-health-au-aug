@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
 
-export const PILOT_NOTICE = "PILOT DEMO — SYNTHETIC DATA ONLY — NOT FOR CLINICAL USE";
+export const PILOT_NOTICE = "RESEARCH PROTOTYPE · SYNTHETIC DATA ONLY · NOT FOR CLINICAL USE · MAKES NO DIAGNOSIS";
 
 /**
  * Non-dismissible pilot notice shown on every screen.
