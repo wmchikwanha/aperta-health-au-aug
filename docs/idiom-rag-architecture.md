@@ -14,8 +14,8 @@ This works at ≤80 idioms. As the library grows, two problems emerge:
 1. **Token budget exhaustion** — the `process-narrative` system prompt is already large.
    At ~120 idioms (~3,000 tokens), there is no budget left for clinical output.
 
-2. **Relevance noise** — sending all idioms for every narrative means a Shona consultation
-   receives Swahili and Afrikaans idioms. Irrelevant idioms waste tokens and can confuse output.
+2. **Relevance noise** — sending all idioms for every narrative means a consultation
+   receives culturally irrelevant idioms. Irrelevant idioms waste tokens and can confuse output.
 
 **RAG solves both**: retrieve only the top-K idioms relevant to *this* narrative.
 

@@ -9,7 +9,11 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:clinical-rules": "bun test tests/clinical-rules-engine.test.ts"
+    "typecheck": "tsc -p tsconfig.app.json --noEmit",
+    "test": "bun test tests src/**/*.test.ts",
+    "test:clinical-rules": "bun test tests/clinical-rules-engine.test.ts",
+    "acceptance": "bash scripts/acceptance-check.sh",
+    "quality": "npm run typecheck && npm run build && npm run acceptance"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

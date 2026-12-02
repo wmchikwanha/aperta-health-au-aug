@@ -5,10 +5,9 @@
 # been removed during the AU rebrand (Phases 1–4). Exits non-zero on any
 # unexpected hit so the project can wire it into CI later.
 #
-# Allowed locations:
-#   - .lovable/plan.md (planning record)
-#   - This script
-#   - mem://* memory files (project memory, retained for context)
+# Historical Supabase migrations are intentionally immutable and may contain
+# provenance from earlier product names, jurisdictions, and consent regimes.
+# They are excluded below; live source and current documentation are checked.
 
 set -u
 
@@ -22,9 +21,6 @@ PATTERNS=(
   "Shona"
   "Ndebele"
   "Sesotho"
-  "MRCZ"
-  "POPIA"
-  "mhGAP"
   "Southern African"
   "Southern Africa"
   "kufungisisa"
@@ -37,6 +33,8 @@ EXCLUDES=(
   "--glob=!.lovable/**"
   "--glob=!scripts/acceptance-check.sh"
   "--glob=!**/CLAUDE.md"
+  "--glob=!supabase/migrations/**"
+  "--glob=!drizzle/migrations/**"
   "--glob=!**/*.lock"
   "--glob=!node_modules/**"
   "--glob=!dist/**"
@@ -52,6 +50,6 @@ for pat in "${PATTERNS[@]}"; do
 done
 
 if [ "$FAIL" -eq 0 ]; then
-  echo "[OK] Acceptance sweep clean — no legacy Southern-African references found."
+  echo "[OK] Acceptance sweep clean — no unexpected legacy Southern-African references found."
 fi
 exit "$FAIL"

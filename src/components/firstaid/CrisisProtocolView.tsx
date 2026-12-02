@@ -104,7 +104,7 @@ export function CrisisProtocolView({ protocol }: CrisisProtocolViewProps) {
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2 text-purple-800">
                 <Globe className="h-4 w-4" />
-                Cultural Considerations (Southern Africa)
+                Cultural and community considerations
               </CardTitle>
             </CardHeader>
             <CardContent>

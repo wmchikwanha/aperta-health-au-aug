@@ -1,5 +1,5 @@
 // ICD-11 and DSM-5 Diagnostic Codes for Psychiatric Conditions
-// Focused on conditions common in Southern African psychiatric practice
+// Demonstration reference set for clinician review; not an authoritative catalogue.
 
 // FHIR R4 system URIs for each coding framework
 // Used in FHIR Coding.system when building DiagnosticReport / Condition resources
@@ -91,7 +91,7 @@ export const ICD11_CODES: DiagnosticCode[] = [
   // Neurocognitive Disorders
   { code: '6D80', name: 'Dementia due to Alzheimer disease', category: 'Neurocognitive Disorders', framework: 'ICD-11' },
   { code: '6D81', name: 'Dementia due to cerebrovascular disease', category: 'Neurocognitive Disorders', framework: 'ICD-11' },
-  { code: '6D82', name: 'Dementia due to HIV', category: 'Neurocognitive Disorders', framework: 'ICD-11', description: 'Particularly relevant in Southern African context' },
+  { code: '6D82', name: 'Dementia due to HIV', category: 'Neurocognitive Disorders', framework: 'ICD-11', description: 'Demonstration entry requiring authoritative edition verification' },
   { code: '6D83', name: 'Mild neurocognitive disorder', category: 'Neurocognitive Disorders', framework: 'ICD-11' },
   
   // OCD and Related
@@ -182,7 +182,7 @@ export const DSM5_CODES: DiagnosticCode[] = [
 
 // =============================================================================
 // ICD-10 Chapter V (Mental and Behavioural Disorders) — F00-F99
-// Higher penetration than ICD-11 in Southern African health systems
+// Retained as a demonstration reference set pending authoritative edition verification
 // System URI: http://hl7.org/fhir/sid/icd-10
 // =============================================================================
 export const ICD10_CODES: DiagnosticCode[] = [
@@ -231,7 +231,7 @@ export const ICD10_CODES: DiagnosticCode[] = [
   // Neurocognitive Disorders
   { code: 'F00',   name: 'Dementia in Alzheimer disease', category: 'Neurocognitive Disorders', framework: 'ICD-10' },
   { code: 'F01',   name: 'Vascular dementia', category: 'Neurocognitive Disorders', framework: 'ICD-10' },
-  { code: 'F02.4', name: 'Dementia in HIV disease', category: 'Neurocognitive Disorders', framework: 'ICD-10', description: 'Particularly relevant in Southern African context' },
+  { code: 'F02.4', name: 'Dementia in HIV disease', category: 'Neurocognitive Disorders', framework: 'ICD-10', description: 'Demonstration entry requiring authoritative edition verification' },
   { code: 'F06.7', name: 'Mild cognitive disorder', category: 'Neurocognitive Disorders', framework: 'ICD-10' },
 
   // OCD and Related
