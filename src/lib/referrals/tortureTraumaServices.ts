@@ -1,7 +1,7 @@
 /**
  * Torture & Trauma Specialist Refugee Mental Health Services — Australia
  *
- * Static reference list for use in referral suggestions, treatment plans,
+ * Static reference list for use in referral suggestions, draft care-plan notes,
  * and clinician tooltips. These are members of the Forum of Australian
  * Services for Survivors of Torture and Trauma (FASSTT) network.
  *

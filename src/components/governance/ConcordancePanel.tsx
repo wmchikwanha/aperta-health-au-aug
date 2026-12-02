@@ -73,7 +73,7 @@ export function ConcordancePanel() {
           <Button variant="outline" size="sm" onClick={exportCsv} disabled={!rows.length}><Download className="h-4 w-4 mr-2" />Research CSV</Button>
         </CardHeader>
         <CardContent className="text-sm">
-          {rows.length ? <p><strong>{Math.round((accepted / rows.length) * 100)}%</strong> overall agreement across {rows.length} reviews. Patient IDs are one-way hashed in the export.</p> : <p className="text-muted-foreground">No reviews yet — they appear when clinicians approve a formulation after generating AI suggestions.</p>}
+          {rows.length ? <p><strong>{Math.round((accepted / rows.length) * 100)}%</strong> overall agreement across {rows.length} reviews. Patient IDs are one-way hashed in the export.</p> : <p className="text-muted-foreground">No reviews yet. Historical draft reviews are retained for research; the prototype makes no diagnosis.</p>}
         </CardContent>
       </Card>
       <div className="grid md:grid-cols-2 gap-4">

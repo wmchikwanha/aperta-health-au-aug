@@ -25,7 +25,7 @@ const CHECKLIST: ChecklistItemDef[] = [
   { id: "psychiatrist", label: "≥1 psychiatrist / clinical psychologist seat provisioned" },
   { id: "bicultural", label: "≥1 bicultural worker seat provisioned" },
   { id: "intake", label: "Intake URL tested end-to-end", description: "Self-assess link generates a referral that reaches your dashboard." },
-  { id: "fhir", label: "FHIR sandbox bundle downloaded and validated", description: "Bundle ingested into staging EHR with read-back confirmed." },
+  { id: "fhir", label: "FHIR sandbox bundle downloaded and checked", description: "Bundle ingested into staging EHR with read-back confirmed." },
   { id: "crisis", label: "Crisis escalation pathway acknowledged", description: "Clinical team has read the crisis intervention protocol and escalation triggers." },
   { id: "privacy", label: "Data residency & privacy notice reviewed" },
   { id: "signoff", label: "Go-live sign-off submitted to Aperta" },

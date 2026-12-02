@@ -16,7 +16,7 @@ const CLINICAL_ROLES: string[] = ["psychiatrist", "admin", "clinical_nurse"];
 const isClinical = (role: AppRole): boolean =>
   CLINICAL_ROLES.includes(role as string);
 
-/** Can access diagnostic formulation, AI suggestions, treatment plans */
+/** Can access diagnostic formulation, clinician code entry, draft care-plan notes */
 export const canAccessDiagnostics = (role: AppRole): boolean =>
   role === "psychiatrist" || role === "admin";
 
@@ -24,7 +24,7 @@ export const canAccessDiagnostics = (role: AppRole): boolean =>
 export const canApproveDiagnostics = (role: AppRole): boolean =>
   role === "psychiatrist" || role === "admin";
 
-/** Can view (but not approve) diagnostics — Refugee Health Nurses can view */
+/** Can view (but not approve) clinician diagnosis and coding — Refugee Health Nurses can view */
 export const canViewDiagnostics = (role: AppRole): boolean =>
   role === "psychiatrist" || role === "admin" || role === "clinical_nurse";
 

@@ -254,7 +254,7 @@ export const PatientHub = ({
               </svg>
             }
             title="Assessment"
-            desc="Voice or text narrative → MSE, diagnosis, treatment plan"
+            desc="Narrative draft notes · Clinician diagnosis and coding"
             variant="default"
           />
 
@@ -282,7 +282,7 @@ export const PatientHub = ({
               </svg>
             }
             title="First Aid"
-            desc="Crisis intervention · Australian APS Guidelines / MBS Better Access protocols"
+            desc="Risk-flag prompts (rules-based, for clinician follow-up)"
             variant="crisis"
           />
         </div>

@@ -1,4 +1,5 @@
-import { useState, useMemo } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { useState, useMemo, useEffect } from 'react';
 import { Search, ChevronRight, Check } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -36,12 +37,23 @@ export function DiagnosisCodeSelector({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const codes = framework === 'ICD-10' ? ICD10_CODES : framework === 'ICD-11' ? ICD11_CODES : DSM5_CODES;
-  const commonDiagnoses = useMemo(() => getCommonDiagnoses(framework), [framework]);
+  const [referenceCodes, setReferenceCodes] = useState<DiagnosticCode[]>([]);
+  useEffect(() => {
+    let alive = true;
+    supabase.from('snomed_mappings').select('icd10am_code, snomed_preferred_term, diagnostic_category, snomed_fsn').then(({ data }) => {
+      if (!alive || !data) return;
+      const unique = new Map<string, DiagnosticCode>();
+      data.forEach(r => { if (r.icd10am_code && !unique.has(r.icd10am_code)) unique.set(r.icd10am_code, { code: r.icd10am_code, name: r.snomed_preferred_term, category: r.diagnostic_category, framework: 'ICD-10', description: `Unverified demonstration candidate: ${r.snomed_fsn}` }); });
+      setReferenceCodes([...unique.values()]);
+    });
+    return () => { alive = false; };
+  }, []);
+  const codes = framework === 'ICD-10' ? (referenceCodes.length ? referenceCodes : ICD10_CODES) : framework === 'ICD-11' ? ICD11_CODES : DSM5_CODES;
+  const commonDiagnoses = useMemo(() => codes.slice(0, 8), [codes]);
 
   const filteredCodes = useMemo(() => {
     if (searchQuery) {
-      return searchDiagnosticCodes(searchQuery, framework);
+      return codes.filter(c => `${c.code} ${c.name}`.toLowerCase().includes(searchQuery.toLowerCase()));
     }
     if (selectedCategory) {
       return codes.filter(c => c.category === selectedCategory);
@@ -66,6 +78,7 @@ export function DiagnosisCodeSelector({
         <Button
           variant="outline"
           role="combobox"
+          aria-label="Search diagnosis codes"
           aria-expanded={open}
           className="w-full justify-between h-auto min-h-10 py-2"
         >

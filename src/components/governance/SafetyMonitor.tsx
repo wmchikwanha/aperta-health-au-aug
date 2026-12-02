@@ -92,10 +92,10 @@ export function SafetyMonitor() {
       </div>
 
       <Card>
-        <CardHeader className="pb-2"><CardTitle className="text-base">Language performance heatmap</CardTitle><CardDescription>Average AI confidence and clinician override rate per language. Flagged when override &gt; 40% or confidence &lt; 60% (n ≥ 5).</CardDescription></CardHeader>
+        <CardHeader className="pb-2"><CardTitle className="text-base">Language monitoring heatmap</CardTitle><CardDescription>Model's self-reported confidence (uncalibrated, not a measure of accuracy) and clinician override rate per language. Flagged when override &gt; 40% or confidence &lt; 60% (n ≥ 5).</CardDescription></CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm border-separate border-spacing-0.5">
-            <thead><tr className="text-xs text-muted-foreground"><th className="text-left p-2">Language</th><th className="p-2">Confidence</th><th className="p-2">Override</th><th className="p-2">n</th></tr></thead>
+            <thead><tr className="text-xs text-muted-foreground"><th className="text-left p-2">Language</th><th className="p-2">Self-reported confidence (uncalibrated)</th><th className="p-2">Override</th><th className="p-2">n</th></tr></thead>
             <tbody>
               {langRows.map((r) => (
                 <tr key={r.code}>

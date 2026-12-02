@@ -1,6 +1,6 @@
 # Aperta Health — clinician-governed AI documentation-support prototype
 
-Aperta Health is a research prototype for multilingual and refugee mental health care in Australia. It keeps the speaker's original words beside every AI draft, logs each draft against the clinician's edits, and keeps risk decisions out of the language model.
+Aperta Health is a research prototype that structures and translates a client's narrative for clinician review. It makes no diagnosis. Demonstration only, synthetic data only.
 
 **Status:** research prototype on synthetic data only. Never used with patients. Not a medical device and not production software.
 
@@ -10,14 +10,14 @@ Aperta Health is a research prototype for multilingual and refugee mental health
 
 - **Deterministic rules engine** for screening scores and crisis triggers, versioned and kept separate from the language model.
 - **Clinician sign-off** required on every AI output; overrides need a reason and are stored with a diff.
-- **Cultural-safety flags:** idioms of distress carry "do-not-pathologise" flags. The idiom library is drawn from published refugee mental health guidance and is provisional; no panel has reviewed it yet.
+- **Cultural-safety flags:** idioms of distress carry "do-not-pathologise" flags. Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.
 - **Guards** on input (multilingual prompt-injection checks, identifier scrubbing before any AI call) and output (schema validation with a fail-safe message).
 - **Append-only audit trail** of AI generations, approvals and data changes.
 - **Monitoring:** per-language drift metrics, a regression and red-team suite, and system alerts for crisis-pathway or AI failures.
 
 ## Build status
 
-Batches 0–6 complete; Batch 7 (terminology curation) and a research-prototype wording pass are open. See `roadmap.md`.
+Batch 7 clinician code entry and terminology review are implemented with unverified demonstration candidates; official release import and edition verification remain open. See `roadmap.md`.
 
 ## Security note
 

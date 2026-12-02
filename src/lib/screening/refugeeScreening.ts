@@ -1,7 +1,7 @@
 /**
  * Aperta Health — Refugee & CALD Screening Battery (Australian context)
  *
- * Adds refugee-validated tools alongside the standard scoringUtils.ts set:
+ * Adds refugee-focused demonstration tools alongside the standard scoringUtils.ts set:
  *   - RHS-15         Refugee Health Screener-15 (Hollifield et al., 2013)
  *   - HTQ-IV         Harvard Trauma Questionnaire Part IV (Mollica et al.)
  *   - WHODAS 2.0     WHO Disability Assessment Schedule, 12-item self-report
@@ -9,7 +9,7 @@
  *   - PHQ-9-R note   Refugee adaptation cutoff guidance
  *
  * All output is structured for use by Refugee Health Nurses and clinicians,
- * and is mandatory-review (AI suggests, clinician decides).
+ * and is mandatory-review (The AI drafts; the clinician reviews, edits and signs. Nothing enters the record without sign-off.).
  *
  * Triage outputs map to the Australasian Triage Scale (ATS 1–5).
  */

@@ -126,14 +126,14 @@ export const TreatmentPlanSuggestions = ({
       setTreatmentPlan(data.treatmentPlan);
       setAiMeta({ confidence: data.confidence ?? null, provenance: data.provenance ?? null, safety: data.safety ?? null });
       toast({
-        title: "Treatment Plan Generated",
+        title: "Draft care-plan notes ready",
         description: "Evidence-based recommendations are ready for review."
       });
     } catch (error) {
       console.error('Error generating treatment plan:', error);
       toast({
         title: "Generation Failed",
-        description: error instanceof Error ? error.message : "Failed to generate treatment plan.",
+        description: error instanceof Error ? error.message : "Failed to draft care-plan notes.",
         variant: "destructive"
       });
     } finally {
@@ -149,7 +149,7 @@ export const TreatmentPlanSuggestions = ({
     setCopied(true);
     toast({
       title: "Copied to Clipboard",
-      description: "Treatment plan copied for clinical notes."
+      description: "Draft care-plan notes copied for clinician editing."
     });
     setTimeout(() => setCopied(false), 2000);
   };
@@ -165,7 +165,7 @@ export const TreatmentPlanSuggestions = ({
     
     toast({
       title: "PDF Exported",
-      description: "Treatment plan saved as PDF."
+      description: "Draft care-plan notes saved as PDF."
     });
   };
 
@@ -228,7 +228,7 @@ export const TreatmentPlanSuggestions = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 animate-pulse text-primary" />
-            Generating Treatment Plan...
+            Drafting care-plan notes...
           </CardTitle>
           <CardDescription>
             Analyzing assessment data and consulting evidence-based guidelines
@@ -249,10 +249,10 @@ export const TreatmentPlanSuggestions = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Brain className="h-5 w-5 text-primary" />
-            AI Treatment Planning
+            Draft care-plan notes for clinician editing
           </CardTitle>
           <CardDescription>
-            Generate evidence-based treatment recommendations from Australian APS Guidelines / MBS Better Access and clinical guidelines
+            Draft notes for clinician editing. This prototype does not recommend treatment.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -264,7 +264,7 @@ export const TreatmentPlanSuggestions = ({
           </Alert>
           <Button onClick={generateTreatmentPlan} className="w-full">
             <Sparkles className="h-4 w-4 mr-2" />
-            Generate Treatment Plan
+            Draft care-plan notes
           </Button>
         </CardContent>
       </Card>
@@ -279,10 +279,10 @@ export const TreatmentPlanSuggestions = ({
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5 text-primary" />
-                Evidence-Based Treatment Recommendations
+                Draft care-plan notes for clinician editing
               </CardTitle>
               <CardDescription>
-                AI-generated plan based on Australian APS Guidelines / MBS Better Access, NICE guidelines, and clinical best practices
+                Draft documentation for clinician editing; not a treatment recommendation.
               </CardDescription>
             </div>
             <div className="flex gap-2">

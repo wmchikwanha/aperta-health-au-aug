@@ -179,7 +179,8 @@ const Auth = () => {
               Aperta Health
             </CardTitle>
             <CardDescription className="text-center">
-              Documentation-Support Research Prototype           </CardDescription>
+              Aperta Health is a research prototype that structures and translates a client's narrative for clinician review. It makes no diagnosis. Demonstration only, synthetic data only.
+            </CardDescription>
             <p className="text-[11px] text-center text-muted-foreground italic px-2">
               We acknowledge the Traditional Owners of the lands on which this tool is used and pay
               our respects to Elders past, present and emerging.

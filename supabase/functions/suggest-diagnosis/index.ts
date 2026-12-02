@@ -61,7 +61,7 @@ async function enforceDiagnosticRole(req: Request): Promise<{ userId: string; ro
   const userRole = roles?.[0]?.role;
   if (!userRole || !DIAGNOSTIC_ROLES.includes(userRole)) {
     await logAuditEvent(userId, userRole || "unknown", "suggest_diagnosis", "denied", { reason: "insufficient_role" });
-    return new Response(JSON.stringify({ error: "Forbidden — only psychiatrists and admins can access diagnostics" }), {
+    return new Response(JSON.stringify({ error: "Forbidden — only psychiatrists and admins can access clinician diagnosis and coding" }), {
       status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }

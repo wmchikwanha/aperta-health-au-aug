@@ -9,3 +9,7 @@
 - Clinician decisions on AI suggestions are recorded in `ai_reviews` (reason required for modified/rejected, enforced by a DB check), and FHIR/PDF exports carry provenance via `src/lib/aiProvenance.ts`, because concordance and TGA transparency depend on never discarding disagreement.
 - Safety alerts live in `system_alerts` and are raised by the database (deterioration trigger, hourly crisis-pathway check), `logInference` (AI/translation failure) and `health-check`; critical alerts fan out to admins via `notifications`, because alerting must not depend on a browser being open.
 - Reliable-change thresholds exist in both `src/lib/screening/measurementBasedCare.ts` and `public.check_score_deterioration()`; change them together, because the UI badge and the clinician alert must agree.
+
+- Diagnosis presentation uses clinician entry and exact code search; legacy unsigned AI diagnosis drafts are retained in storage but excluded from patient displays and exports, so historical provenance is preserved without presenting a system diagnosis.
+- Terminology candidates remain inactive until authoritative release verification; lookup returns unverified rather than inferring crosswalks, because neighbouring codes and LLM memory do not prove equivalence.
+- Shared research-positioning strings drive description and limitation copy; preserve machine identifiers and historical migrations to avoid altering existing data and audit compatibility during wording changes.

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mayDisplayDiagnosis, exactCodeMatch } from './clinicianEntry';
+import { mayDisplayDiagnosis, exactCodeMatch } from '../src/lib/diagnosis/clinicianEntry';
 test('an AI-generated diagnosis draft is not displayed', () => {
   expect(mayDisplayDiagnosis({ ai_generated: true, status: 'draft' })).toBe(false);
 });

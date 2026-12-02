@@ -19,7 +19,7 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Pilot guardrail: never send real SMS while the pilot is running.
+    // Demonstration guardrail: never send real SMS while the demonstration is running.
     const { data: pilot } = await supabase
       .from('pilot_config')
       .select('pilot_mode, pilot_version')

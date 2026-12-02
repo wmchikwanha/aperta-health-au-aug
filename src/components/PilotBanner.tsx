@@ -4,7 +4,7 @@ import { AlertTriangle } from "lucide-react";
 export const PILOT_NOTICE = "RESEARCH PROTOTYPE · SYNTHETIC DATA ONLY · NOT FOR CLINICAL USE · MAKES NO DIAGNOSIS";
 
 /**
- * Non-dismissible pilot notice shown on every screen.
+ * Non-dismissible research-prototype notice shown on every screen.
  * Adds top padding to the document so it never covers page content.
  */
 export const PilotBanner = () => {

@@ -83,7 +83,7 @@ export function ModelGovernance() {
       <CardHeader className="flex flex-row items-start justify-between">
         <div>
           <CardTitle>AI Model Governance</CardTitle>
-          <CardDescription>Registered models, versioned prompts and safety preamble, regression gate, confidence, overrides and per-language drift.</CardDescription>
+          <CardDescription>Registered models, versioned prompts and safety preamble, regression gate, model self-reported confidence (uncalibrated, not a measure of accuracy), overrides and per-language drift.</CardDescription>
         </div>
         <Button variant="outline" size="sm" onClick={load}><RefreshCw className="h-4 w-4 mr-1" />Refresh</Button>
       </CardHeader>
@@ -107,7 +107,7 @@ export function ModelGovernance() {
                     return (
                       <TableRow key={m.id}>
                         <TableCell><div className="font-medium">{m.model_version_label}</div><div className="text-xs text-muted-foreground font-mono">{m.model_id}</div></TableCell>
-                        <TableCell className="text-xs">{m.slot === "narrative" ? "Narrative extraction" : "Diagnosis, treatment, Ask AI, transcription, documents, self-assessment"}</TableCell>
+                        <TableCell className="text-xs">{m.slot === "narrative" ? "Narrative extraction" : "Draft notes, Ask AI, transcription, documents, self-assessment"}</TableCell>
                         <TableCell><Badge variant={m.status === "active" ? "default" : m.status === "candidate" ? "secondary" : "outline"}>{m.status}</Badge></TableCell>
                         <TableCell className="text-xs">{ev ? <Badge variant={ev.passed ? "default" : "destructive"}>{ev.passed ? "Passed" : "Failed"} · {new Date(ev.test_date).toLocaleDateString("en-AU")}</Badge> : "Not run"}</TableCell>
                         <TableCell className="text-right space-x-2 whitespace-nowrap">
@@ -202,7 +202,7 @@ export function ModelGovernance() {
             <div>
               <p className="font-medium text-sm mb-2">Weekly drift (per language, flagged when &gt;2 SD from 8-week baseline)</p>
               <Table>
-                <TableHeader><TableRow><TableHead>Week</TableHead><TableHead>Function</TableHead><TableHead>Language</TableHead><TableHead>Calls</TableHead><TableHead>Avg confidence</TableHead><TableHead>Override</TableHead><TableHead>Error</TableHead><TableHead>Flag</TableHead></TableRow></TableHeader>
+                <TableHeader><TableRow><TableHead>Week</TableHead><TableHead>Function</TableHead><TableHead>Language</TableHead><TableHead>Calls</TableHead><TableHead>Model's self-reported confidence (uncalibrated, not a measure of accuracy)</TableHead><TableHead>Override</TableHead><TableHead>Error</TableHead><TableHead>Flag</TableHead></TableRow></TableHeader>
                 <TableBody>
                   {drift.length === 0 && <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground">First weekly calculation runs Monday 02:00 UTC.</TableCell></TableRow>}
                   {drift.map(d => (

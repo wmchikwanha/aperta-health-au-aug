@@ -83,7 +83,7 @@ export const AppointmentScheduler = ({
       setDate(suggested);
       toast({
         title: "Suggested Date Applied",
-        description: `Based on treatment plan recommendation: ${treatmentPlanFollowUp}`
+        description: `Based on draft care-plan note for clinician editing: ${treatmentPlanFollowUp}`
       });
     }
   };
@@ -160,7 +160,7 @@ export const AppointmentScheduler = ({
           Book a follow-up appointment for {patientName}
           {treatmentPlanFollowUp && (
             <span className="block mt-1 text-primary font-medium">
-              Treatment plan recommends: {treatmentPlanFollowUp}
+              Draft care-plan note for clinician editing: {treatmentPlanFollowUp}
             </span>
           )}
         </CardDescription>

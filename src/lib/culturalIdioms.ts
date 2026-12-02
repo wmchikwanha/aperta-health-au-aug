@@ -1,8 +1,7 @@
 /**
  * Aperta Health Cultural Idioms of Distress Library — Australian CALD / Refugee
  *
- * Canonical source for culturally-grounded clinical interpretation of idioms
- * of distress encountered in Australian refugee and CALD mental health settings.
+ * Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.
  *
  * Used by:
  *  - process-narrative system prompt (AI clinical interpretation)

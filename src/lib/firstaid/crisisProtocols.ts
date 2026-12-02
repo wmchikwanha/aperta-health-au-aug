@@ -1,4 +1,4 @@
-// Aperta Health — Mental Health First Aid Crisis Protocols
+// Aperta Health — Rules-based Risk-flag Prompts for Clinician Follow-up
 // Aligned with Australian APS Guidelines, Lifeline / 13YARN / 1800RESPECT pathways,
 // and MBS Better Access referral criteria.
 

@@ -4,7 +4,7 @@ import { provenanceFooter, type AIProvenance, type ClinicianApproval } from "@/l
 export const PILOT_WATERMARK = "RESEARCH PROTOTYPE · SYNTHETIC DATA ONLY · NOT FOR CLINICAL USE · MAKES NO DIAGNOSIS";
 
 /**
- * Stamps the pilot watermark into the header and footer of every page of a jsPDF document.
+ * Stamps the demonstration watermark into the header and footer of every page of a jsPDF document.
  * Call immediately before doc.save().
  */
 export const applyPilotWatermark = (doc: jsPDF, prov?: AIProvenance | null, approval?: ClinicianApproval | null) => {

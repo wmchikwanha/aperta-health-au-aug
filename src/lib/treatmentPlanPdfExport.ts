@@ -69,7 +69,7 @@ export const exportTreatmentPlanToPDF = (data: ExportData): void => {
     
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
-    doc.text('Evidence-Based Recommendations', margin, 27);
+    doc.text('Draft notes for clinician editing', margin, 27);
     
     const date = data.generatedDate || new Date();
     doc.text(`Generated: ${date.toLocaleDateString()}`, pageWidth - margin - 45, 27);
@@ -81,8 +81,8 @@ export const exportTreatmentPlanToPDF = (data: ExportData): void => {
     doc.setFontSize(8);
     doc.setTextColor(128, 128, 128);
     doc.text(`Page ${pageNumber}`, pageWidth / 2, pageHeight - 10, { align: 'center' });
-    doc.text('CONFIDENTIAL - Clinical Document', margin, pageHeight - 10);
-    doc.text('AI-Generated - Requires Clinical Review', pageWidth - margin - 55, pageHeight - 10);
+    doc.text('DEMONSTRATION - SYNTHETIC DATA ONLY', margin, pageHeight - 10);
+    doc.text('AI draft - clinician editing required', pageWidth - margin - 55, pageHeight - 10);
   };
 
   const checkPageBreak = (requiredSpace: number) => {

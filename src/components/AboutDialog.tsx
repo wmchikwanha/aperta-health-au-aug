@@ -66,8 +66,8 @@ export const AboutDialog = () => {
                     <ul className="list-disc list-inside space-y-0.5 ml-1 text-muted-foreground">
                       <li>ICD-10 / ICD-11 / DSM-5-TR codes</li>
                       <li>Cultural formulation prompts</li>
-                      <li>Suggested MBS items (2710 etc.)</li>
-                      <li>Australian APS Guidelines / MBS Better Access aligned</li>
+                      <li>MBS reference items (demonstration)</li>
+                      <li>Guideline references for clinician checking</li>
                     </ul>
                   </div>
                   <div className="space-y-1.5">
@@ -122,7 +122,7 @@ export const AboutDialog = () => {
               <div className="pt-2 border-t">
                 <p className="text-xs text-muted-foreground italic">
                   <strong>Important:</strong> Aperta Health is a research prototype. It has not been clinically evaluated, is not included in the ARTG, and is not supplied for clinical use; its regulatory status has not been formally assessed.
-                  Outputs assist documentation and clinical reasoning but do not replace professional
+                  Outputs are draft documentation only and do not replace professional
                   judgement. All AI-generated content requires registered-practitioner review before
                   clinical action.
                 </p>

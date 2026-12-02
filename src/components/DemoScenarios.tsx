@@ -91,8 +91,7 @@ export const DemoScenarios = ({ onLoadDemo }: DemoScenariosProps) => {
       <CardHeader>
         <CardTitle>Demo Scenarios — Australian CALD / Refugee</CardTitle>
         <CardDescription>
-          Composite, de-identified cases exercising cultural idiom decoding, ATS triage,
-          and MBS-aligned treatment-plan logic.
+          Synthetic cases for drafting narrative notes and clinician review; no system diagnosis, triage or treatment recommendation.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

@@ -1,6 +1,7 @@
 # Idiom Learning Pipeline — Architecture & Future RAG Plan
 
-> **Status:** Phase 1 (human-in-the-loop submission + panel review) is implemented.
+> Entries are drawn from published guidance and are provisional. They have not been reviewed by any expert panel.
+> **Status:** Provisional submissions exist; expert-panel review is a future proposal, not completed evaluation.
 > This document describes the full planned architecture through to RAG-based retrieval.
 
 ---
@@ -27,16 +28,16 @@ Clinician encounters idiom
         ↓
 IdiomSubmissionDialog (UI) → idiom_submissions (Supabase table)
         ↓ status: pending_review
-Expert panel reviews (manual — see Panel Review Process below)
+Proposed future panel review (manual — see Panel Review Process below)
         ↓ status: approved / rejected
 Developer adds to src/lib/culturalIdioms.ts
         ↓
 Next process-narrative call includes new idiom in system prompt
 ```
 
-### Panel Review Process (current — manual)
+### Proposed future panel review process (not completed)
 
-There is no in-app review UI yet. The current workflow:
+The following describes a proposed future review process, not an expert review already performed:
 
 1. Submissions accumulate in `idiom_submissions` table (`status: pending_review`)
 2. Export from Supabase Dashboard → Table Editor → `idiom_submissions` → Export CSV
@@ -52,7 +53,7 @@ There is no in-app review UI yet. The current workflow:
 
 This is acceptable for the RFP timeline. A proper review UI is planned for Phase 2.
 
-**When to stay in Phase 1:** Up to ~80 validated idioms.
+**When to stay in Phase 1:** Up to ~80 provisional idioms.
 **Trigger for Phase 2:** When `generateIdiomsPromptSection()` exceeds ~2,500 tokens,
 or when the panel has reviewed ≥80 submissions.
 
@@ -91,7 +92,7 @@ no developer deploy required.
 
 ## Phase 3 — RAG (Retrieval-Augmented Generation)
 
-**Trigger:** ≥150 validated idioms OR system prompt token budget consistently exceeded.
+**Trigger:** ≥150 provisional idioms OR system prompt token budget consistently exceeded.
 
 ### Option A: pgvector in Supabase (recommended — no new infrastructure)
 
@@ -221,8 +222,8 @@ await supabase
 
 | Milestone | Action |
 |-----------|--------|
-| 80 validated idioms | Migrate to Phase 2 (DB-backed store) |
-| 150 validated idioms | Implement Phase 3 (pgvector RAG) |
+| 80 provisional idioms | Migrate to Phase 2 (DB-backed store) |
+| 150 provisional idioms | Implement Phase 3 (pgvector RAG) |
 | Panel review taking >2 weeks per submission | Implement Phase 4 assist |
 | >1,000 idioms | Re-evaluate vector store options |
 
@@ -232,7 +233,7 @@ await supabase
 
 | File | Role |
 |------|------|
-| `src/lib/culturalIdioms.ts` | Phase 1 — source of truth for validated idioms |
+| `src/lib/culturalIdioms.ts` | Phase 1 — source of truth for provisional idioms |
 | `src/components/IdiomSubmissionDialog.tsx` | Phase 1 — clinician submission UI |
 | `supabase/migrations/20260303161000_add_idiom_submissions.sql` | Phase 1 — submissions table |
 | `supabase/functions/process-narrative/index.ts` | Will be updated in each phase |
@@ -242,4 +243,4 @@ await supabase
 ---
 
 *Authored: March 2026*
-*Next review trigger: When validated idiom count reaches 80*
+*Next review trigger: When provisional idiom count reaches 80*

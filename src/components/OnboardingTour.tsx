@@ -44,7 +44,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: "appointments",
     title: "Appointment Scheduling",
-    description: "Schedule follow-ups based on treatment plan recommendations. Automated SMS reminders are sent 24 hours before appointments.",
+    description: "Explore appointment scheduling with synthetic data. Real SMS reminders are suppressed in the demonstration.",
     icon: <Calendar className="h-8 w-8 text-primary" />,
     position: "center"
   },

@@ -76,7 +76,7 @@ export function AIConfidencePanel({ functionName, confidence, provenance, patien
   return (
     <div className="rounded-md border p-3 space-y-2 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">AI confidence:</span>
+        <span className="font-medium">Model's self-reported confidence (uncalibrated, not a measure of accuracy):</span>
         <Badge variant={BAND_VARIANT[band]}>
           {band}{value !== null ? ` (${Math.round(value * 100)}%)` : ""}
         </Badge>
