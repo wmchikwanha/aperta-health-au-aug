@@ -13,3 +13,5 @@
 - Diagnosis presentation uses clinician entry and exact code search; legacy unsigned AI diagnosis drafts are retained in storage but excluded from patient displays and exports, so historical provenance is preserved without presenting a system diagnosis.
 - Terminology candidates remain inactive until authoritative release verification; lookup returns unverified rather than inferring crosswalks, because neighbouring codes and LLM memory do not prove equivalence.
 - Shared research-positioning strings drive description and limitation copy; preserve machine identifiers and historical migrations to avoid altering existing data and audit compatibility during wording changes.
+- Guideline editions and chunks are immutable imports; only the admin-only atomic import RPC supersedes an edition, because concurrent uploads must preserve one current edition and historical citations.
+- Draft care notes use PostgreSQL full-text retrieval (no vector extension), allowlisted recommendation IDs and immutable scrubbed retrieval records; stubs are excluded and diagnosis stays clinician-entered, because source presence is not clinical evaluation or permission to recommend treatment.

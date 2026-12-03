@@ -1,5 +1,5 @@
 // Uptime probe: database, storage, AI gateway. Returns { status, checks, timestamp }. No patient data touched.
-import { createClient } from "npm:@supabase/supabase-js@2.58.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.58.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

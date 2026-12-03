@@ -1,0 +1,3 @@
+CREATE INDEX treatment_recommendations_chunk_idx ON public.treatment_recommendations(chunk_id);
+CREATE FUNCTION public.reject_guideline_audit_mutation() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN RAISE EXCEPTION 'Guideline retrieval audit is immutable'; END $$;
+CREATE TRIGGER guideline_audit_immutable BEFORE UPDATE OR DELETE ON public.guideline_retrieval_runs FOR EACH ROW EXECUTE FUNCTION public.reject_guideline_audit_mutation();

@@ -1,4 +1,5 @@
 import { TerminologyCuration } from '@/components/governance/TerminologyCuration';
+import { GuidelineLibrary } from '@/components/governance/GuidelineLibrary';
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -393,6 +394,7 @@ export const AdminDashboard = () => {
           <TabsTrigger value="safety-monitor">Safety Monitor</TabsTrigger>
           <TabsTrigger value="audit-analytics">Audit Analytics</TabsTrigger>
           <TabsTrigger value="terminology">Terminology</TabsTrigger>
+          <TabsTrigger value="guidelines">Guideline Library</TabsTrigger>
           <TabsTrigger value="privacy">Privacy &amp; Data</TabsTrigger>
           <TabsTrigger value="facilities">
             <Building2 className="h-4 w-4 mr-2" />
@@ -406,6 +408,7 @@ export const AdminDashboard = () => {
         </TabsList>
 
         <TabsContent value="terminology"><TerminologyCuration /></TabsContent>
+        <TabsContent value="guidelines"><GuidelineLibrary /></TabsContent>
         <TabsContent value="concordance">
           <ConcordancePanel />
         </TabsContent>

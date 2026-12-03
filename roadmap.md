@@ -11,3 +11,4 @@
 - [ ] Batch 7 authoritative terminology — blocked by official SNOMED CT-AU release access and licensed ICD-10-AM crosswalk data; ~200 verified mappings, monthly cache and primary SNOMED FHIR coding remain deferred (FHIR sandbox preserved as requested)
 - [x] Research-prototype wording pass — app, metadata, exports and About; clinician-entry replacement; file/exception report
 - [ ] Hosted email and registry wording — blocked by access to externally configured email templates and versioned registry text; source reminder wording updated, historical seed/migration text preserved
+- [ ] Batch 8 — versioned guideline library, searchable document chunks, citation-bound draft notes, currency warnings, administration, retrieval audit and MHTP documentation references (no billing or treatment recommendation claims)
