@@ -2,6 +2,7 @@ import { mayDisplayDiagnosis } from '@/lib/diagnosis/clinicianEntry';
 import jsPDF from "jspdf";
 import { applyPilotWatermark } from "@/lib/pilot";
 import { format } from "date-fns";
+import { MBS_DOCUMENTATION_NOTICE } from '@/lib/guidelines';
 
 interface PatientData {
   patient_identifier: string;
@@ -428,6 +429,9 @@ export const exportCaseSummaryToPDF = (data: CaseSummaryData) => {
       addText(`... and ${data.assessments.length - 10} more assessments`, 3);
     }
   }
+
+  addSectionHeader('MHTP DOCUMENTATION REFERENCE');
+  addText(MBS_DOCUMENTATION_NOTICE);
 
   // ========== FOOTER ==========
   const pageCount = doc.getNumberOfPages();
