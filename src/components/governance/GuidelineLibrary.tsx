@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,7 @@ export function GuidelineLibrary() {
   const [chunks,setChunks] = useState<Tables<'guideline_chunks'>[]>([]);
   const [busy,setBusy] = useState(false);
   const [file,setFile] = useState<File|null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const [rights,setRights] = useState(false);
   const [form,setForm] = useState({name:'',version:'',date:'',url:''});
   const {toast} = useToast();
@@ -44,13 +45,14 @@ export function GuidelineLibrary() {
         const pdfjs = await import('pdfjs-dist');
         const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
         pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-        const doc = await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
-        if(doc.numPages>500) {await doc.destroy();throw new Error('Please import at most 500 pages at a time.');}
+        const task = pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())});
+        const doc = await task.promise;
+        if(doc.numPages>500) {await task.destroy();throw new Error('Please import at most 500 pages at a time.');}
         pages=[];
         try {for(let i=1;i<=doc.numPages;i++) {
           const page=await doc.getPage(i);const text=await page.getTextContent();
           pages.push({content:text.items.map(item=>'str' in item?item.str:'').join(' '),page_number:i,section_title:`${form.name} — page ${i}`});
-        }} finally {await doc.destroy();}
+        }} finally {await task.destroy();}
       } else pages=[{content:await file.text(),page_number:null,section_title:form.name}];
       const sections=chunkGuideline(pages);
       if(!sections.length) throw new Error('No readable text found. Scanned PDFs need a text layer before importing.');
@@ -58,7 +60,8 @@ export function GuidelineLibrary() {
       if(error) throw error;
       toast({title:'Guideline version imported',description:`${sections.length} sections saved. The previous edition is retained as historical.`});
       setForm({name:'',version:'',date:'',url:''});setFile(null);setRights(false);setSelected(null);await load();
-    } catch(error) {toast({title:'Import failed',description:error instanceof Error?error.message:'Could not import this document.',variant:'destructive'});}
+      if (fileInput.current) fileInput.current.value = '';
+    } catch(error) {toast({title:'Import failed',description:error && typeof error==='object' && 'message' in error?String(error.message):'Could not import this document.',variant:'destructive'});}
     finally {setBusy(false);}
   };
   return <div className="space-y-6">
@@ -76,7 +79,7 @@ export function GuidelineLibrary() {
     <form onSubmit={importVersion} className="border-t border-border pt-5 space-y-4">
       <h3 className="font-semibold">Import a new edition</h3>
       <div className="grid gap-4 sm:grid-cols-2">{(['name','version','date','url'] as const).map(key=><div key={key} className="space-y-1"><Label htmlFor={`guideline-${key}`}>{({name:'Guideline name',version:'Edition / version',date:'Publication date',url:'Official source URL'})[key]}</Label><Input id={`guideline-${key}`} required type={key==='date'?'date':key==='url'?'url':'text'} value={form[key]} onChange={e=>setForm({...form,[key]:e.target.value})}/></div>)}</div>
-      <div className="space-y-1"><Label htmlFor="guideline-file">Document (PDF or text)</Label><Input id="guideline-file" type="file" accept=".pdf,.txt" required onChange={e=>setFile(e.target.files?.[0] ?? null)}/></div>
+      <div className="space-y-1"><Label htmlFor="guideline-file">Document (PDF or text)</Label><Input ref={fileInput} id="guideline-file" type="file" accept=".pdf,.txt" required onChange={e=>setFile(e.target.files?.[0] ?? null)}/></div>
       <div className="flex items-start gap-2"><Checkbox id="guideline-rights" checked={rights} onCheckedChange={v=>setRights(v===true)}/><Label htmlFor="guideline-rights">I have permission to use this source document; it contains no client information.</Label></div>
       <Button type="submit" disabled={busy || !rights || !file}><Upload className="h-4 w-4 mr-2"/>{busy?'Importing…':'Import edition'}</Button>
     </form>

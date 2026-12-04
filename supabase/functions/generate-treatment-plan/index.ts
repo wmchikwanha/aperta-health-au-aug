@@ -48,7 +48,7 @@ serve(async req => {
       }
       attempts.push({content:guardInput(content,80000).text});
       return json({choices:[{message:{content}}]});
-    },{documentation_notes:'object',cited_recommendation_ids:'array'});
+    },{documentation_notes:'object',cited_recommendation_ids:'array'},undefined,p=>validateGuidelineDraft(p,references)?p:{});
     const valid = outcome.ok && validateGuidelineDraft(outcome.value,references);
     const citedIds = valid ? outcome.value?.cited_recommendation_ids ?? [] : [];
     const citations = references.filter(r=>citedIds.includes(r.recommendation_id));
