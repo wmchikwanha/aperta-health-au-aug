@@ -8,7 +8,7 @@ Aperta Health is a research prototype that structures and translates a client's 
 
 ## Documentation
 
-- [Design paper: *Keeping the patient's words: design of Aperta Health*](https://doi.org/10.5281/zenodo.23423486)
+- [Design paper: *Keeping the patient's words: design of Aperta Health* — concept record](https://doi.org/10.5281/zenodo.23423485) · [version record](https://doi.org/10.5281/zenodo.23423486)
 - [Project roadmap](roadmap.md)
 - [Release-readiness and safety notes](docs/release-readiness-2026-12-02.md)
 - [Source code](https://github.com/wmchikwanha/aperta-health-au-aug)
@@ -49,4 +49,4 @@ The Supabase publishable (anon) key in `netlify.toml` is intentionally public, a
 
 ## Author
 
-Walter M. Chikwanha · [ORCID 0000-0002-1822-2168](https://orcid.org/0000-0002-1822-2168)
+Walter M. Chikwanha · [professional portfolio](https://walter-m-chikwanha-au-professional-resume-portfolio.ai.studio/) · [ORCID 0000-0002-1822-2168](https://orcid.org/0000-0002-1822-2168)
