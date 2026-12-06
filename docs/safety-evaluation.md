@@ -23,6 +23,12 @@ The prototype is **not calibrated**. Computing calibration diagnostics does not 
 
 Acceptance is not correctness; high acceptance can reflect automation bias. Repository clone counts can include automated activity and do not establish scientific validity or an evaluator's intent. Likewise, zero observed serious misses in a sample does not prove zero underlying risk: for independent binomial events with zero failures, the rough one-sided 95% upper bound is 3/n (use an exact interval for reporting). A minimum sample size such as 500 is not a universal validation standard.
 
+## Verification of this pass
+
+34 automated tests passed, including all 24 deterministic benchmark examples. In the signed-in synthetic demonstration administrator workspace, running the checks displayed 24/24 passed; importing two explicitly synthetic fixture rows produced ECE 0.3000, Brier 0.3400, 50% deferral and 50% acceptance. The downloaded evidence report matched these values. Those numbers verify metric arithmetic only; they do not measure model performance. No page errors were observed in that flow. The new panel rendered on a 390-pixel mobile viewport; the pre-existing header overflow was addressed with wrapping.
+
+The separate live narrative-to-review flow was not completed in this check: the existing demonstration clinician account had no selectable owned patients. The new risk behavior is regression-tested, but not verified with a new live-model assessment saved and read back. No historical assessments were rewritten.
+
 ## Next evidence phase
 
 1. Predefine documentation/extraction tasks, failure severity, deferral policy and language subgroups; keep this separate from emergency triage evaluation.

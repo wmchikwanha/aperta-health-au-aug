@@ -359,8 +359,8 @@ const Index = () => {
       {/* Header */}
       <header className="border-b border-border bg-card shadow-sm">
         <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               <div className="p-2 bg-primary rounded-lg">
                 <Stethoscope className="h-6 w-6 text-primary-foreground" />
               </div>
