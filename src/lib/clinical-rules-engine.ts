@@ -1,3 +1,5 @@
+import { classifyRiskPhrase, NARRATIVE_RISK_VERSION } from "./narrativeRisk";
+
 export const RULES_ENGINE_VERSION_ID = "b1000000-0000-4000-8000-000000000001";
 export const RULES_ENGINE_VERSION = "1.0.0-batch1";
 
@@ -117,16 +119,18 @@ export interface CrisisInputs {
 }
 
 export function determineCrisisPathway(inputs: CrisisInputs) {
-  const flags = (inputs.narrativeFlags ?? []).map(flag => flag.toLowerCase());
+  const assertions = (inputs.narrativeFlags ?? []).map(classifyRiskPhrase);
+  const pathways = assertions.map(assertion => assertion.pathway);
+  const reviewRequired = assertions.some(assertion => assertion.status !== "structured");
   let pathwayType: CrisisPathwayType = "none";
   let urgency: CrisisUrgency = "routine";
-  if ((inputs.phq9Item9 ?? 0) >= 1 || flags.some(flag => flag.includes("suicid") || flag.includes("self-harm"))) pathwayType = "active-suicidality";
-  else if ((inputs.psqTotal ?? 0) >= 3 || flags.some(flag => flag.includes("psychotic agitation"))) pathwayType = "psychotic-agitation";
-  else if (flags.some(flag => flag.includes("command hallucination"))) pathwayType = "command-hallucinations";
-  else if (flags.some(flag => flag.includes("domestic violence") || flag.includes("gbv") || flag.includes("dfv"))) pathwayType = "dfv";
-  else if (flags.some(flag => flag.includes("child"))) pathwayType = "child-safety";
-  else if (flags.some(flag => flag.includes("substance"))) pathwayType = "substance-crisis";
-  else if (flags.some(flag => flag.includes("abuse") || flag.includes("neglect") || flag.includes("safeguard"))) pathwayType = "safeguarding";
+  if ((inputs.phq9Item9 ?? 0) >= 1 || pathways.includes("active-suicidality")) pathwayType = "active-suicidality";
+  else if ((inputs.psqTotal ?? 0) >= 3 || pathways.includes("psychotic-agitation")) pathwayType = "psychotic-agitation";
+  else if (pathways.includes("command-hallucinations")) pathwayType = "command-hallucinations";
+  else if (pathways.includes("dfv")) pathwayType = "dfv";
+  else if (pathways.includes("child-safety")) pathwayType = "child-safety";
+  else if (pathways.includes("substance-crisis")) pathwayType = "substance-crisis";
+  else if (pathways.includes("safeguarding")) pathwayType = "safeguarding";
 
   if (["active-suicidality", "psychotic-agitation", "command-hallucinations", "child-safety"].includes(pathwayType)) urgency = "immediate";
   else if (pathwayType !== "none" || (inputs.pcl5Total ?? 0) >= 33 || inputs.rhs15Positive) urgency = "urgent";
@@ -135,7 +139,8 @@ export function determineCrisisPathway(inputs: CrisisInputs) {
   const requiredActions = pathwayType === "none"
     ? [(inputs.pcl5Total ?? 0) >= 33 || inputs.rhs15Positive ? "Arrange urgent trauma-informed clinical review." : "Continue routine monitoring and psychoeducation."]
     : ["Do not leave the person unsupported.", "Open the crisis workflow and notify the supervising clinician.", "Call 000 if there is immediate danger.", "Acknowledge the alert before closing this screening."];
-  return { pathwayType, urgency, requiredActions, crisisNumber, emergencyNumber: "000", sessionClosureBlocked: pathwayType !== "none" };
+  if (reviewRequired) requiredActions.push("Unresolved narrative assertion: clinician review required; do not interpret no pathway as absence of risk.");
+  return { pathwayType, urgency, requiredActions, crisisNumber, emergencyNumber: "000", sessionClosureBlocked: pathwayType !== "none" || reviewRequired, reviewRequired, narrativeRulesVersion: NARRATIVE_RISK_VERSION };
 }
 
 const MHGAP_MODULES = {

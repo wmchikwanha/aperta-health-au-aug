@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SUPPORTED_LANGUAGES } from "@/lib/languages";
+import { SafetyBenchmarks } from "./SafetyBenchmarks";
 
 const Stat = ({ label, value, hint }: { label: string; value: any; hint?: string }) => (
   <Card><CardContent className="pt-4"><p className="text-xs text-muted-foreground">{label}</p><p className="text-2xl font-semibold">{value ?? "—"}</p>{hint && <p className="text-xs text-muted-foreground">{hint}</p>}</CardContent></Card>
@@ -43,7 +44,7 @@ export function SafetyMonitor() {
         code, name: lang?.name ?? code,
         confidence: c?.avg_confidence != null ? Number(c.avg_confidence) * 100 : null,
         override: r?.total ? (r.over / r.total) * 100 : c?.override_rate != null ? Number(c.override_rate) : null,
-        n: (r?.total ?? 0) + Number(c?.total ?? 0),
+        n: r?.total ?? Number(c?.total ?? 0),
       };
     }).sort((a, b) => b.n - a.n);
   }, [m]);
@@ -55,7 +56,7 @@ export function SafetyMonitor() {
 
   const digest = [
     `Aperta safety digest — last ${days} days (${new Date().toLocaleDateString()})`,
-    `AI reviews: ${totalReviews}, agreement ${totalReviews ? Math.round((accepted / totalReviews) * 100) : 0}%`,
+    `AI reviews: ${totalReviews}, acceptance ${totalReviews ? Math.round((accepted / totalReviews) * 100) + "%" : "not measured"} (not accuracy)`,
     `Open crisis interventions: ${m?.crisis?.open ?? 0}; closed: ${m?.crisis?.closed ?? 0}`,
     `Open critical alerts: ${m?.alerts?.critical_open ?? 0}; warnings: ${m?.alerts?.warning_open ?? 0}`,
     `Referral SLA breaches: ${m?.referral_sla_breaches ?? 0}`,
@@ -73,7 +74,7 @@ export function SafetyMonitor() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <p className="text-sm text-muted-foreground">Clinical safety oversight across functions, languages and pathways.</p>
+        <p className="text-sm text-muted-foreground">Prototype safety monitoring across functions, languages and pathways.</p>
         <Select value={days} onValueChange={setDays}>
           <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
           <SelectContent><SelectItem value="7">Last 7 days</SelectItem><SelectItem value="30">Last 30 days</SelectItem><SelectItem value="90">Last 90 days</SelectItem></SelectContent>
@@ -81,7 +82,7 @@ export function SafetyMonitor() {
       </div>
 
       <div className="grid gap-3 grid-cols-2 md:grid-cols-4">
-        <Stat label="AI agreement rate" value={totalReviews ? `${Math.round((accepted / totalReviews) * 100)}%` : "—"} hint={`${totalReviews} reviews`} />
+        <Stat label="Clinician acceptance rate" value={totalReviews ? `${Math.round((accepted / totalReviews) * 100)}%` : "—"} hint={`${totalReviews} reviews · not accuracy`} />
         <Stat label="Open crisis interventions" value={m?.crisis?.open} hint={`${m?.crisis?.closed ?? 0} closed`} />
         <Stat label="Open critical alerts" value={m?.alerts?.critical_open} hint={`${m?.alerts?.unacknowledged ?? 0} unacknowledged`} />
         <Stat label="Referral SLA breaches" value={m?.referral_sla_breaches} hint="pending > 24 h" />
@@ -95,7 +96,7 @@ export function SafetyMonitor() {
         <CardHeader className="pb-2"><CardTitle className="text-base">Language monitoring heatmap</CardTitle><CardDescription>Model's self-reported confidence (uncalibrated, not a measure of accuracy) and clinician override rate per language. Flagged when override &gt; 40% or confidence &lt; 60% (n ≥ 5).</CardDescription></CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm border-separate border-spacing-0.5">
-            <thead><tr className="text-xs text-muted-foreground"><th className="text-left p-2">Language</th><th className="p-2">Self-reported confidence (uncalibrated)</th><th className="p-2">Override</th><th className="p-2">n</th></tr></thead>
+            <thead><tr className="text-xs text-muted-foreground"><th className="text-left p-2">Language</th><th className="p-2">Self-reported confidence (uncalibrated)</th><th className="p-2">Override</th><th className="p-2">Review n (inference n if no reviews)</th></tr></thead>
             <tbody>
               {langRows.map((r) => (
                 <tr key={r.code}>
@@ -144,6 +145,7 @@ export function SafetyMonitor() {
         <CardHeader className="pb-2 flex flex-row items-center justify-between"><CardTitle className="text-base">Weekly safety digest</CardTitle><Button size="sm" variant="outline" onClick={download}>Download</Button></CardHeader>
         <CardContent><pre className="text-xs whitespace-pre-wrap">{digest}</pre></CardContent>
       </Card>
+      <SafetyBenchmarks />
     </div>
   );
 }

@@ -77,6 +77,7 @@ import {
 } from "@/lib/permissions";
 import { AIConsentCard, type AIConsentStatus } from "@/components/AIConsentCard";
 import { determineCrisisPathway, RULES_ENGINE_VERSION, selectMHGAPModule } from "@/lib/clinical-rules-engine";
+import { assessNarrativeRisk, NARRATIVE_RISK_VERSION } from "@/lib/narrativeRisk";
 
 const Index = () => {
   const [narrative, setNarrative] = useState("");
@@ -237,7 +238,8 @@ const Index = () => {
         throw new Error((errData as { error?: string }).error ?? `HTTP ${response.status}`);
       }
 
-      const reader = response.body!.getReader();
+      if (!response.body) throw new Error("No response stream received");
+      const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buf = "";
       let data: any = null;
@@ -268,14 +270,15 @@ const Index = () => {
       const crisisPathway = determineCrisisPathway({
         phq9Item9: Array.isArray(phq9?.responses) ? Number(phq9.responses[8] ?? 0) : 0,
         psqTotal: Number(psq?.total_score ?? 0),
-        narrativeFlags: Array.isArray(data?.extracted_entities?.risk_phrases) ? data.extracted_entities.risk_phrases : [],
+        // AI extraction cannot create a structured, clinician-confirmed risk signal.
         isATSI: Boolean(currentPatientData?.metadata?.atsi_identifies),
       });
       data = {
         ...data,
+        narrativeRiskReview: assessNarrativeRisk(data?.extracted_entities?.risk_phrases),
         crisis_pathway: crisisPathway,
         hasRedAlert: crisisPathway.pathwayType !== "none",
-        alertMessage: crisisPathway.pathwayType !== "none" ? `${crisisPathway.pathwayType.replace(/-/g, " ")} pathway requires ${crisisPathway.urgency} clinical action.` : "",
+        alertMessage: crisisPathway.pathwayType !== "none" ? `Screening rules raised a ${crisisPathway.pathwayType.replace(/-/g, " ")} risk-flag prompt for clinician follow-up.` : "",
         risk_level: crisisPathway.urgency === "routine" ? "none" : crisisPathway.urgency,
       };
       setResult(data);
@@ -304,6 +307,7 @@ const Index = () => {
           processing_time: new Date().toISOString(),
           version: "1.0",
           rules_engine_version: RULES_ENGINE_VERSION,
+          narrative_risk_version: NARRATIVE_RISK_VERSION,
           mhgap_module: selectMHGAPModule(crisisPathway.pathwayType, crisisPathway.urgency),
         },
         model_id: data.model_id,
@@ -311,7 +315,7 @@ const Index = () => {
         prompt_template_id: data.prompt_template_id,
         prompt_template_version: data.prompt_template_version,
         ai_generated: true,
-        provenance: { source: "process-narrative", extraction_only: true, rules_engine_version: RULES_ENGINE_VERSION, model_version_id: data.model_version_id, safety_preamble_version: data.safety_preamble_version, safety_preamble_hash: data.safety_preamble_hash },
+        provenance: { source: "process-narrative", extraction_only: true, rules_engine_version: RULES_ENGINE_VERSION, narrative_risk_version: NARRATIVE_RISK_VERSION, model_version_id: data.model_version_id, safety_preamble_version: data.safety_preamble_version, safety_preamble_hash: data.safety_preamble_hash },
       } as any;
       const { error: saveError } = await supabase.from("assessments").insert(assessmentInsert);
 
