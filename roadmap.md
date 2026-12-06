@@ -1,5 +1,7 @@
 # Batch Roadmap
 
+- [x] Batch 9 research-only simulation — 11 fixed synthetic scenarios, safeguarding/minor/cultural gates, virtual-clock escalation, simulated capacity/extension, reference freshness and immutable evidence; 53 tests pass and signed-in create/gates/advance/follow-up/close/reload/export verified. No real-patient workflows or automated clinical decisions. See docs/batch-9-simulation-review.md for deliberate operational exclusions.
+
 - [x] Research-use and regulatory notice audit — shared page notices, mobile-readable banner, PDF/print warnings and official TGA guidance; 34 tests pass, public-page dialog and two-page PDF warnings verified. No exemption or approval claimed; clinical logic unchanged. See docs/research-use-regulatory-audit.md; formal regulatory assessment remains required before clinical supply or use.
 
 - [x] Safety evaluation pass — conservative narrative-risk review, 24-check reproducible synthetic benchmark, labelled confidence/deferral metrics and inspectable governance results; 34 tests pass and signed-in benchmark/import/export verified. Empirical efficacy and calibration remain unestablished.

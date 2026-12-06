@@ -1,5 +1,6 @@
 import { TerminologyCuration } from '@/components/governance/TerminologyCuration';
 import { GuidelineLibrary } from '@/components/governance/GuidelineLibrary';
+import { Batch9Simulation } from '@/components/governance/Batch9Simulation';
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -392,6 +393,7 @@ export const AdminDashboard = () => {
           <TabsTrigger value="concordance">Concordance</TabsTrigger>
           <TabsTrigger value="system-health">System Health</TabsTrigger>
           <TabsTrigger value="safety-monitor">Safety Monitor</TabsTrigger>
+          <TabsTrigger value="batch9-simulation">Batch 9 Simulation</TabsTrigger>
           <TabsTrigger value="audit-analytics">Audit Analytics</TabsTrigger>
           <TabsTrigger value="terminology">Terminology</TabsTrigger>
           <TabsTrigger value="guidelines">Guideline Library</TabsTrigger>
@@ -414,6 +416,7 @@ export const AdminDashboard = () => {
         </TabsContent>
         <TabsContent value="system-health"><SystemHealth /></TabsContent>
         <TabsContent value="safety-monitor"><SafetyMonitor /></TabsContent>
+        <TabsContent value="batch9-simulation"><Batch9Simulation /></TabsContent>
         <TabsContent value="audit-analytics"><AuditAnalytics /></TabsContent>
 
         <TabsContent value="privacy">

@@ -2357,6 +2357,91 @@ export type Database = {
         }
         Relationships: []
       }
+      simulation_events: {
+        Row: {
+          action: string
+          actor_id: string
+          after_state: NonNullable<Json>
+          before_state: Json | null
+          created_at: string
+          events: NonNullable<Json>
+          id: string
+          revision: number
+          run_id: string
+          synthetic: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          after_state: NonNullable<Json>
+          before_state?: Json | null
+          created_at?: string
+          events: NonNullable<Json>
+          id?: string
+          revision: number
+          run_id: string
+          synthetic?: boolean
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          after_state?: NonNullable<Json>
+          before_state?: Json | null
+          created_at?: string
+          events?: NonNullable<Json>
+          id?: string
+          revision?: number
+          run_id?: string
+          synthetic?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "simulation_events_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "simulation_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      simulation_runs: {
+        Row: {
+          created_at: string
+          id: string
+          owner_id: string
+          revision: number
+          rules_version: string
+          scenario_key: string
+          state: NonNullable<Json>
+          synthetic: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          owner_id: string
+          revision?: number
+          rules_version?: string
+          scenario_key: string
+          state: NonNullable<Json>
+          synthetic?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          owner_id?: string
+          revision?: number
+          rules_version?: string
+          scenario_key?: string
+          state?: NonNullable<Json>
+          synthetic?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       snomed_mappings: {
         Row: {
           cultural_idiom_links: string[]
@@ -2722,6 +2807,18 @@ export type Database = {
           _window_seconds: number
         }
         Returns: boolean
+      }
+      commit_research_simulation: {
+        Args: {
+          _action: string
+          _actor: string
+          _events: Json
+          _revision?: number
+          _run?: string
+          _scenario: string
+          _state: Json
+        }
+        Returns: string
       }
       has_role: {
         Args: {
