@@ -1,3 +1,5 @@
+import { EXPORT_REGULATORY_NOTICE, EXPORT_USE_NOTICE } from '@/lib/researchPositioning';
+
 interface FooterProps {
   portfolioUrl?: string;
 }
@@ -9,6 +11,7 @@ export const Footer = ({ portfolioUrl }: FooterProps) => {
     <footer className="py-4 px-6 border-t border-border">
       <div className="container mx-auto flex justify-start">
         <div className="text-left space-y-0.5">
+          <p className="text-xs text-muted-foreground">{EXPORT_REGULATORY_NOTICE} {EXPORT_USE_NOTICE}</p>
           <div className="flex items-center justify-start gap-1.5">
             <span className="text-muted-foreground/50 text-[10px]">©</span>
             <span className="text-muted-foreground/50 text-[10px]">{currentYear}</span>

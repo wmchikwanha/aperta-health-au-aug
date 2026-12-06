@@ -1,5 +1,7 @@
 # Batch Roadmap
 
+- [x] Research-use and regulatory notice audit — shared page notices, mobile-readable banner, PDF/print warnings and official TGA guidance; 34 tests pass, public-page dialog and two-page PDF warnings verified. No exemption or approval claimed; clinical logic unchanged. See docs/research-use-regulatory-audit.md; formal regulatory assessment remains required before clinical supply or use.
+
 - [x] Safety evaluation pass — conservative narrative-risk review, 24-check reproducible synthetic benchmark, labelled confidence/deferral metrics and inspectable governance results; 34 tests pass and signed-in benchmark/import/export verified. Empirical efficacy and calibration remain unestablished.
 
 - [x] Batch 0 — pilot hardening and synthetic-data safeguards

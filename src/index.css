@@ -143,3 +143,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+@media print {
+  body { padding-top: 0 !important; }
+  .prototype-banner { break-inside: avoid; margin-bottom: 12px; }
+}

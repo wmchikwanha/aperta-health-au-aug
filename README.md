@@ -4,7 +4,11 @@
 
 Aperta Health is a research prototype that structures and translates a client's narrative for clinician review. It supports documentation and review; it does **not** diagnose, make autonomous clinical decisions or replace a qualified clinician.
 
-> **Status:** research prototype using synthetic data only. It has never been used with patients. It is not a medical device, clinical service or production-ready system.
+> **Status:** research prototype using synthetic data only. Not supplied for clinical use. Regulatory status has not been formally assessed; no TGA approval, ARTG inclusion, exclusion or exemption is claimed. Research-use wording and clinician review do not establish regulatory compliance.
+
+Use invented scenarios only, never real client information. Outputs must not be used for diagnosis, triage, treatment selection, patient monitoring or emergency response. This prototype is not an emergency service and is not monitored for emergencies; in Australia call 000 for immediate danger, or contact local emergency services elsewhere.
+
+Before clinical supply or use, assess the intended purpose and every software function against the applicable legislation. TGA guidance distinguishes **excluded** software from **exempt medical devices**; an exemption can still carry regulatory obligations. See the [official guidance](https://www.tga.gov.au/resources/guidance/understanding-clinical-decision-support-system-software-regulation) and the [notice audit](docs/research-use-regulatory-audit.md).
 
 ## Documentation
 

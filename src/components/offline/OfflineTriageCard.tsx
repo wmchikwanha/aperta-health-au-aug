@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Printer, ShieldAlert, ArrowUpRight, Clock } from "lucide-react";
 import { ProvenanceBadge } from "./ProvenanceBadge";
 import type { TriageRecommendation } from "@/lib/offline/triageRules";
+import { PROTOTYPE_NOTICE, RESEARCH_USE_NOTICE, REGULATORY_NOTICE, EMERGENCY_NOTICE } from '@/lib/researchPositioning';
 
 interface Props {
   patientLabel: string;
@@ -40,6 +41,10 @@ export function OfflineTriageCard({ patientLabel, recommendation }: Props) {
         ul { padding-left: 18px; }
         .footer { margin-top: 32px; font-size: 11px; color: #777; border-top: 1px solid #ddd; padding-top: 12px; }
       </style></head><body>
+      <p><strong>${PROTOTYPE_NOTICE}</strong></p>
+      <p>${RESEARCH_USE_NOTICE}</p>
+      <p>${REGULATORY_NOTICE}</p>
+      <p>${EMERGENCY_NOTICE}</p>
       <h1>Aperta Health — Offline Referral Note</h1>
       <div>Patient ID: <strong>${patientLabel}</strong></div>
       <div>Generated: ${new Date().toLocaleString()}</div>
@@ -62,7 +67,7 @@ export function OfflineTriageCard({ patientLabel, recommendation }: Props) {
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <CardTitle className="text-base flex items-center gap-2">
             <Icon className="h-4 w-4" />
-            Offline Triage Recommendation
+            Offline rules-based demonstration
           </CardTitle>
           <div className="flex items-center gap-2">
             <ProvenanceBadge provenance="rule_based" />
@@ -77,7 +82,7 @@ export function OfflineTriageCard({ patientLabel, recommendation }: Props) {
           <Alert variant="destructive">
             <ShieldAlert className="h-4 w-4" />
             <AlertDescription className="font-medium">
-              Crisis criteria triggered. Open the Mental Health First Aid module and follow the in-app checklist now.
+              Rules raised a risk-flag prompt for clinician review in this synthetic scenario. This is not an emergency response or a clinical decision.
             </AlertDescription>
           </Alert>
         )}
@@ -88,7 +93,7 @@ export function OfflineTriageCard({ patientLabel, recommendation }: Props) {
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase text-muted-foreground mb-1">Recommended action</p>
+          <p className="text-xs font-semibold uppercase text-muted-foreground mb-1">Demonstration prompt</p>
           <p className="text-sm">{recommendation.action}</p>
         </div>
 
@@ -114,7 +119,7 @@ export function OfflineTriageCard({ patientLabel, recommendation }: Props) {
 
         <Alert>
           <AlertDescription className="text-xs">
-            {recommendation.disclaimer} AI narrative summary will fill in automatically once the device reconnects.
+            {RESEARCH_USE_NOTICE} {EMERGENCY_NOTICE}
           </AlertDescription>
         </Alert>
 

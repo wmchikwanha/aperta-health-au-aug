@@ -16,7 +16,7 @@ export const AboutDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-9 w-9">
+        <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="About Aperta Health">
           <Info className="h-5 w-5 stroke-[2.5]" />
         </Button>
       </DialogTrigger>
@@ -121,10 +121,7 @@ export const AboutDialog = () => {
               <PrototypeLimitations />
               <div className="pt-2 border-t">
                 <p className="text-xs text-muted-foreground italic">
-                  <strong>Important:</strong> Aperta Health is a research prototype. It has not been clinically evaluated, is not included in the ARTG, and is not supplied for clinical use; its regulatory status has not been formally assessed.
-                  Outputs are draft documentation only and do not replace professional
-                  judgement. All AI-generated content requires registered-practitioner review before
-                  clinical action.
+                  <strong>Important:</strong> Review and sign-off are demonstration safeguards, not permission to use this prototype in clinical care.
                 </p>
                 <p className="text-xs text-muted-foreground mt-2">
                   © {new Date().getFullYear()} Aperta Health · Opening the space between clinical

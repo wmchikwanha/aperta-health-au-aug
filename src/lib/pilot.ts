@@ -1,7 +1,8 @@
 import type jsPDF from "jspdf";
 import { provenanceFooter, type AIProvenance, type ClinicianApproval } from "@/lib/aiProvenance";
+import { PROTOTYPE_NOTICE, EXPORT_REGULATORY_NOTICE, EXPORT_USE_NOTICE } from '@/lib/researchPositioning';
 
-export const PILOT_WATERMARK = "RESEARCH PROTOTYPE · SYNTHETIC DATA ONLY · NOT FOR CLINICAL USE · MAKES NO DIAGNOSIS";
+export const PILOT_WATERMARK = PROTOTYPE_NOTICE;
 
 /**
  * Stamps the demonstration watermark into the header and footer of every page of a jsPDF document.
@@ -18,6 +19,10 @@ export const applyPilotWatermark = (doc: jsPDF, prov?: AIProvenance | null, appr
     doc.setFont("helvetica", "bold");
     doc.setTextColor(190, 30, 45);
     doc.text(PILOT_WATERMARK, pageWidth / 2, 4, { align: "center" });
+    doc.setFontSize(6);
+    doc.text(EXPORT_REGULATORY_NOTICE, pageWidth / 2, 8, { align: "center", maxWidth: pageWidth - 16 });
+    doc.text(EXPORT_USE_NOTICE, pageWidth / 2, 11.5, { align: "center", maxWidth: pageWidth - 16 });
+    doc.setFontSize(7);
     doc.text(PILOT_WATERMARK, pageWidth / 2, pageHeight - 3, { align: "center" });
     doc.setFont("helvetica", "normal");
     doc.setFontSize(6);
